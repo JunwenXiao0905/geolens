@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "dataset_id": "naip_water_coverage",
+        "imagery_id": "naip_water_test",
+        "name": "NAIP water imagery coverage",
+        "result_kind": "imagery_coverage",
+        "resolution_m": 1.0,
+        "bands": ["red", "green", "blue", "nir"],
+        "supported_tasks": ["target_segment_water", "target_describe_view"],
+        "source": "giswqs/geospatial NAIP water sample"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-99.129324740426, 46.997100556],
+            [-99.058266776161, 46.997100556],
+            [-99.058266776161, 47.065368794547],
+            [-99.129324740426, 47.065368794547],
+            [-99.129324740426, 46.997100556]
+          ]
+        ]
+      }
+    }
+  ]
+}

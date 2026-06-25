@@ -1,0 +1,6 @@
+# Moondream VLM QA over backend-rendered NAIP preview. Installed into .venvs/moondream/.
+# Required by service.py REQUIRED_MOONDREAM_PACKAGES. Local inference (AI_WEBGIS_MOONDREAM_LOCAL=1).
+# torch installed separately via cu124 index (see setup-model-venvs.sh) for GPU.
+# moondream venv uses Python 3.12 (Pillow 10.4 has no cp314 wheels).
+moondream
+Pillow

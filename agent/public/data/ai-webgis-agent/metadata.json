@@ -1,0 +1,478 @@
+{
+  "datasets": {
+    "amap_poi_073c0afc783e": {
+      "aliases": [
+        "餐饮",
+        "餐饮 POI",
+        "amap poi"
+      ],
+      "bounds": {
+        "east": 116.36713516085017,
+        "north": 39.91402216455734,
+        "south": 39.90944104225431,
+        "west": 116.35660272307493
+      },
+      "description": "Runtime generated GeoJSON dataset: 餐饮 POI.",
+      "feature_count": 10,
+      "geometry_type": "point",
+      "id": "amap_poi_073c0afc783e",
+      "layer_id": "amap-poi-073c0afc783e",
+      "name": "餐饮 POI",
+      "provenance": {
+        "location": "",
+        "query": "餐饮",
+        "source": "amap"
+      },
+      "source_type": "generated",
+      "source_url": "/data/ai-webgis-agent/generated/amap-poi-poi-073c0afc783e.geojson",
+      "style": {
+        "fillColor": "#F59E0B",
+        "fillOpacity": 0.9,
+        "strokeColor": "#2563EB",
+        "strokeWidth": 2.0
+      }
+    },
+    "amap_poi_3696c579553f": {
+      "aliases": [
+        "美食",
+        "美食 POI",
+        "amap poi"
+      ],
+      "bounds": {
+        "east": 104.06908923572075,
+        "north": 30.577613161177283,
+        "south": 30.57065251708601,
+        "west": 104.05864254859391
+      },
+      "description": "Runtime generated GeoJSON dataset: 美食 POI.",
+      "feature_count": 10,
+      "geometry_type": "point",
+      "id": "amap_poi_3696c579553f",
+      "layer_id": "amap-poi-3696c579553f",
+      "name": "美食 POI",
+      "provenance": {
+        "location": "",
+        "query": "美食",
+        "source": "amap"
+      },
+      "source_type": "generated",
+      "source_url": "/data/ai-webgis-agent/generated/amap-poi-poi-3696c579553f.geojson",
+      "style": {
+        "fillColor": "#F59E0B",
+        "fillOpacity": 0.9,
+        "strokeColor": "#2563EB",
+        "strokeWidth": 2.0
+      }
+    },
+    "amap_poi_5b743c7afa34": {
+      "aliases": [
+        "餐饮",
+        "餐饮 POI",
+        "amap poi"
+      ],
+      "bounds": {
+        "east": 104.06778343219092,
+        "north": 30.577613161177283,
+        "south": 30.572846284406346,
+        "west": 104.05864254859391
+      },
+      "description": "Runtime generated GeoJSON dataset: 餐饮 POI.",
+      "feature_count": 10,
+      "geometry_type": "point",
+      "id": "amap_poi_5b743c7afa34",
+      "layer_id": "amap-poi-5b743c7afa34",
+      "name": "餐饮 POI",
+      "provenance": {
+        "location": "",
+        "query": "餐饮",
+        "source": "amap"
+      },
+      "source_type": "generated",
+      "source_url": "/data/ai-webgis-agent/generated/amap-poi-poi-5b743c7afa34.geojson",
+      "style": {
+        "fillColor": "#F59E0B",
+        "fillOpacity": 0.9,
+        "strokeColor": "#2563EB",
+        "strokeWidth": 2.0
+      }
+    },
+    "amap_poi_7b3b06c98a4a": {
+      "aliases": [
+        "博物馆",
+        "博物馆 POI",
+        "amap poi"
+      ],
+      "bounds": {
+        "east": 104.06049786626444,
+        "north": 30.661417303613167,
+        "south": 30.661417303613167,
+        "west": 104.06049786626444
+      },
+      "description": "Runtime generated GeoJSON dataset: 博物馆 POI.",
+      "feature_count": 1,
+      "geometry_type": "point",
+      "id": "amap_poi_7b3b06c98a4a",
+      "layer_id": "amap-poi-7b3b06c98a4a",
+      "name": "博物馆 POI",
+      "provenance": {
+        "location": "成都",
+        "query": "博物馆",
+        "source": "amap"
+      },
+      "source_type": "generated",
+      "source_url": "/data/ai-webgis-agent/generated/amap-poi-poi-7b3b06c98a4a.geojson",
+      "style": {
+        "fillColor": "#F59E0B",
+        "fillOpacity": 0.9,
+        "strokeColor": "#2563EB",
+        "strokeWidth": 2.0
+      }
+    },
+    "amap_poi_8d4fb4d7272e": {
+      "aliases": [
+        "火锅店",
+        "火锅店 POI",
+        "amap poi"
+      ],
+      "bounds": {
+        "east": 103.92480773711837,
+        "north": 30.582217299208327,
+        "south": 30.576431008459465,
+        "west": 103.91476590278653
+      },
+      "description": "Runtime generated GeoJSON dataset: 火锅店 POI.",
+      "feature_count": 10,
+      "geometry_type": "point",
+      "id": "amap_poi_8d4fb4d7272e",
+      "layer_id": "amap-poi-8d4fb4d7272e",
+      "name": "火锅店 POI",
+      "provenance": {
+        "location": "103.923420,30.574884",
+        "query": "火锅店",
+        "source": "amap"
+      },
+      "source_type": "generated",
+      "source_url": "/data/ai-webgis-agent/generated/amap-poi-poi-8d4fb4d7272e.geojson",
+      "style": {
+        "fillColor": "#F59E0B",
+        "fillOpacity": 0.9,
+        "strokeColor": "#2563EB",
+        "strokeWidth": 2.0
+      }
+    },
+    "amap_poi_94d902d19a83": {
+      "aliases": [
+        "餐饮",
+        "餐饮 POI",
+        "amap poi"
+      ],
+      "bounds": {
+        "east": 116.36732036726971,
+        "north": 39.91402216455734,
+        "south": 39.908954829614814,
+        "west": 116.35660272307493
+      },
+      "description": "Runtime generated GeoJSON dataset: 餐饮 POI.",
+      "feature_count": 10,
+      "geometry_type": "point",
+      "id": "amap_poi_94d902d19a83",
+      "layer_id": "amap-poi-94d902d19a83",
+      "name": "餐饮 POI",
+      "provenance": {
+        "location": "",
+        "query": "餐饮",
+        "source": "amap"
+      },
+      "source_type": "generated",
+      "source_url": "/data/ai-webgis-agent/generated/amap-poi-poi-94d902d19a83.geojson",
+      "style": {
+        "fillColor": "#F59E0B",
+        "fillOpacity": 0.9,
+        "strokeColor": "#2563EB",
+        "strokeWidth": 2.0
+      }
+    },
+    "amap_poi_a5f8a41c4ee8": {
+      "aliases": [
+        "餐饮",
+        "餐饮 POI",
+        "amap poi"
+      ],
+      "bounds": {
+        "east": 104.06778343219092,
+        "north": 30.577613161177283,
+        "south": 30.572846284406346,
+        "west": 104.05864254859391
+      },
+      "description": "Runtime generated GeoJSON dataset: 餐饮 POI.",
+      "feature_count": 10,
+      "geometry_type": "point",
+      "id": "amap_poi_a5f8a41c4ee8",
+      "layer_id": "amap-poi-a5f8a41c4ee8",
+      "name": "餐饮 POI",
+      "provenance": {
+        "location": "",
+        "query": "餐饮",
+        "source": "amap"
+      },
+      "source_type": "generated",
+      "source_url": "/data/ai-webgis-agent/generated/amap-poi-poi-a5f8a41c4ee8.geojson",
+      "style": {
+        "fillColor": "#F59E0B",
+        "fillOpacity": 0.9,
+        "strokeColor": "#2563EB",
+        "strokeWidth": 2.0
+      }
+    },
+    "haidian_boundary": {
+      "aliases": [
+        "加载海淀区边界",
+        "海淀区边界",
+        "haidian boundary"
+      ],
+      "bounds": {
+        "east": 116.3955078125,
+        "north": 40.1611328125,
+        "south": 39.88671875,
+        "west": 116.0498046875
+      },
+      "description": "北京市海淀区行政边界示例 GeoJSON。",
+      "geometry_type": "polygon",
+      "id": "haidian_boundary",
+      "layer_id": "haidian-boundary",
+      "name": "北京市海淀区边界",
+      "source_type": "static",
+      "source_url": "/data/ai-webgis-agent/haidian-boundary.geojson",
+      "style": {
+        "fillColor": "#F97316",
+        "fillOpacity": 0.35,
+        "strokeColor": "#EF4444",
+        "strokeWidth": 5.0
+      }
+    },
+    "haidian_school_poi": {
+      "aliases": [
+        "海淀学校",
+        "海淀区学校",
+        "海淀学校点位",
+        "学校 POI",
+        "haidian school poi",
+        "haidian schools"
+      ],
+      "bounds": {
+        "east": 116.379128,
+        "north": 40.13581,
+        "south": 39.895786,
+        "west": 116.10745
+      },
+      "description": "北京市海淀区学校点位示例 GeoJSON，来源于本地准备的 AMap POI 数据。",
+      "geometry_type": "point",
+      "id": "haidian_school_poi",
+      "layer_id": "haidian-school-poi",
+      "name": "北京市海淀区学校 POI",
+      "source_type": "static",
+      "source_url": "/data/ai-webgis-agent/haidian-schools-amap.geojson",
+      "style": {
+        "fillColor": "#F59E0B",
+        "fillOpacity": 0.9,
+        "strokeColor": "#2563EB",
+        "strokeWidth": 2.0
+      }
+    },
+    "naip_water_coverage": {
+      "aliases": [
+        "NAIP水体影像",
+        "NAIP water coverage",
+        "NAIP water imagery",
+        "水体识别影像",
+        "加载NAIP水体影像"
+      ],
+      "bounds": {
+        "east": -99.058266776161,
+        "north": 47.065368794547,
+        "south": 46.997100556,
+        "west": -99.129324740426
+      },
+      "description": "NAIP water demo raster coverage polygon for the target-recognition MVP.",
+      "feature_count": 1,
+      "geometry_type": "polygon",
+      "id": "naip_water_coverage",
+      "layer_id": "naip-water-coverage",
+      "name": "NAIP 水体识别影像覆盖",
+      "provenance": {
+        "bands": [
+          "red",
+          "green",
+          "blue",
+          "nir"
+        ],
+        "imagery_id": "naip_water_test",
+        "resolution_m": 1.0,
+        "result_kind": "imagery_coverage",
+        "source": "giswqs/geospatial NAIP water sample",
+        "supported_tasks": [
+          "target_segment_water",
+          "target_describe_view"
+        ]
+      },
+      "source_type": "static",
+      "source_url": "/data/ai-webgis-agent/naip-water-coverage.geojson",
+      "style": {
+        "fillColor": "#38BDF8",
+        "fillOpacity": 0.22,
+        "strokeColor": "#0369A1",
+        "strokeWidth": 2.0
+      }
+    },
+    "uploaded_14c05e51dfc8": {
+      "aliases": [],
+      "bounds": {
+        "east": 116.3005,
+        "north": 39.9005,
+        "south": 39.899499999999996,
+        "west": 116.2995
+      },
+      "description": "User uploaded schools GeoJSON dataset.",
+      "feature_count": 1,
+      "geometry_type": "point",
+      "id": "uploaded_14c05e51dfc8",
+      "layer_id": "uploaded-schools-14c05e51",
+      "name": "schools",
+      "provenance": {
+        "original_filename": "schools.geojson"
+      },
+      "source_type": "uploaded",
+      "source_url": "/data/ai-webgis-agent/uploads/14c05e51-schools.geojson",
+      "style": {
+        "fillColor": "#14B8A6",
+        "fillOpacity": 0.92,
+        "strokeColor": "#0F766E",
+        "strokeWidth": 2.0
+      }
+    },
+    "uploaded_1cfbf767dfbf": {
+      "aliases": [],
+      "bounds": {
+        "east": 116.3005,
+        "north": 39.9005,
+        "south": 39.899499999999996,
+        "west": 116.2995
+      },
+      "description": "User uploaded schools GeoJSON dataset.",
+      "feature_count": 1,
+      "geometry_type": "point",
+      "id": "uploaded_1cfbf767dfbf",
+      "layer_id": "uploaded-schools-1cfbf767",
+      "name": "schools",
+      "provenance": {
+        "original_filename": "schools.geojson"
+      },
+      "source_type": "uploaded",
+      "source_url": "/data/ai-webgis-agent/uploads/1cfbf767-schools.geojson",
+      "style": {
+        "fillColor": "#14B8A6",
+        "fillOpacity": 0.92,
+        "strokeColor": "#0F766E",
+        "strokeWidth": 2.0
+      }
+    },
+    "uploaded_3e4191375489": {
+      "aliases": [],
+      "bounds": {
+        "east": 116.3005,
+        "north": 39.9005,
+        "south": 39.899499999999996,
+        "west": 116.2995
+      },
+      "description": "User uploaded schools GeoJSON dataset.",
+      "feature_count": 1,
+      "geometry_type": "point",
+      "id": "uploaded_3e4191375489",
+      "layer_id": "uploaded-schools-3e419137",
+      "name": "schools",
+      "provenance": {
+        "original_filename": "schools.geojson"
+      },
+      "source_type": "uploaded",
+      "source_url": "/data/ai-webgis-agent/uploads/3e419137-schools.geojson",
+      "style": {
+        "fillColor": "#14B8A6",
+        "fillOpacity": 0.92,
+        "strokeColor": "#0F766E",
+        "strokeWidth": 2.0
+      }
+    },
+    "uploaded_c56c180bba59": {
+      "aliases": [],
+      "bounds": {
+        "east": 116.3005,
+        "north": 39.9005,
+        "south": 39.899499999999996,
+        "west": 116.2995
+      },
+      "description": "User uploaded schools GeoJSON dataset.",
+      "feature_count": 1,
+      "geometry_type": "point",
+      "id": "uploaded_c56c180bba59",
+      "layer_id": "uploaded-schools-c56c180b",
+      "name": "schools",
+      "provenance": {
+        "original_filename": "schools.geojson"
+      },
+      "source_type": "uploaded",
+      "source_url": "/data/ai-webgis-agent/uploads/c56c180b-schools.geojson",
+      "style": {
+        "fillColor": "#14B8A6",
+        "fillOpacity": 0.92,
+        "strokeColor": "#0F766E",
+        "strokeWidth": 2.0
+      }
+    },
+    "whu_building_coverage": {
+      "aliases": [
+        "WHU建筑影像",
+        "WHU建筑物影像",
+        "WHU building coverage",
+        "WHU building imagery",
+        "建筑物识别影像",
+        "加载WHU建筑影像"
+      ],
+      "bounds": {
+        "east": 172.617115753426,
+        "north": -43.499018279236,
+        "south": -43.50089408037,
+        "west": 172.612154718029
+      },
+      "description": "WHU building demo raster coverage polygon for the target-recognition MVP.",
+      "feature_count": 1,
+      "geometry_type": "polygon",
+      "id": "whu_building_coverage",
+      "layer_id": "whu-building-coverage",
+      "name": "WHU 建筑物识别影像覆盖",
+      "provenance": {
+        "bands": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "imagery_id": "whu_building_test",
+        "resolution_m": 0.075,
+        "result_kind": "imagery_coverage",
+        "source": "giswqs/geospatial WHU building sample",
+        "supported_tasks": [
+          "target_extract_buildings",
+          "target_describe_view"
+        ]
+      },
+      "source_type": "static",
+      "source_url": "/data/ai-webgis-agent/whu-building-coverage.geojson",
+      "style": {
+        "fillColor": "#22C55E",
+        "fillOpacity": 0.22,
+        "strokeColor": "#15803D",
+        "strokeWidth": 2.0
+      }
+    }
+  },
+  "version": "1.0"
+}

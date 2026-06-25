@@ -1,0 +1,6 @@
+# GeoAI building extraction (WHU). Installed into .venvs/geoai/.
+# Required by service.py REQUIRED_GEOAI_PACKAGES.
+geoai
+rasterio
+shapely
+torch

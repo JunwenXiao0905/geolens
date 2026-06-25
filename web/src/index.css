@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* Google Fonts - Noto Sans SC (思源黑体) + JetBrains Mono (等宽标题) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+/* ========== 基础布局 ========== */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/**
+ * X-Dimension Design System Variables (carried over for visual parity)
+ * Cartographic Visual Theme (测绘风格)
+ */
+
+:root {
+  /* ========== 背景色 (测绘制图纸底) ========== */
+  --bg-base: #F5F0E6;       /* 纸底 - 米黄 */
+  --bg-elevated: #FAF8F3;   /* 卡片底 */
+  --bg-surface: #FFFFFF;    /* 表面层 */
+  --bg-hover: #EDE8DC;      /* 悬停态 */
+  --bg-active: #D9D4C8;     /* 激活态 */
+
+  /* ========== 文字色 (墨线系) ========== */
+  --text-primary: #2C1810;  /* 墨线 - 深棕 */
+  --text-secondary: #5C4033; /* 辅助文字 - 中棕 */
+  --text-muted: #8B7355;    /* 弱化文字 - 浅棕 */
+
+  /* ========== 强调色 (水系点缀) ========== */
+  --accent: #4682B4;        /* 水系点缀 - 钢青蓝 */
+  --accent-secondary: #5D7A96; /* 辅助强调 */
+
+  /* ========== 边框色 ========== */
+  --border: #D4C4B0;        /* 边框 - 暖灰 */
+  --border-subtle: #E5DDD0; /* 柔和边框 */
+
+  /* ========== 状态色 ========== */
+  --success: #4A7C59;       /* 成功 - 深绿 */
+  --warning: #B8860B;       /* 警告 - 暗金 */
+  --error: #A0522D;         /* 错误 - 赭红 */
+
+  /* ========== 阴影 ========== */
+  --shadow-sm: 0 1px 3px rgba(44, 24, 16, 0.06);
+  --shadow-md: 0 4px 12px rgba(44, 24, 16, 0.10);
+
+  /* ========== 圆角 ========== */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+}
+
+@theme inline {
+  --color-base: var(--bg-base);
+  --color-elevated: var(--bg-elevated);
+  --color-hover: var(--bg-hover);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --radius-ios-sm: var(--radius-sm);
+  --radius-ios-md: var(--radius-md);
+  --radius-ios-lg: var(--radius-lg);
+  --radius-ios-xl: var(--radius-xl);
+  --z-60: 60;
+}
+
+/* Demo控制面板实用类 */
+.bg-elevated { background: var(--bg-elevated); }
+.bg-surface { background: var(--bg-surface); }
+.bg-hover { background: var(--bg-hover); }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-accent { color: var(--accent); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-error { color: var(--error); }
+.border-border { border-color: var(--border); }
+.bg-accent { background: var(--accent); }
+.bg-muted { background: var(--text-muted); }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+
+/* ========== 标题字体 (等宽注记风格) ========== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+}
+
+/* ========== 代码高亮样式 (rehype-highlight) ========== */
+.hljs-comment, .hljs-quote { color: #8E8E93; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-addition { color: #007AFF; }
+.hljs-string, .hljs-meta, .hljs-attr { color: #34C759; }
+.hljs-number, .hljs-literal, .hljs-variable { color: #FF9500; }
+.hljs-function, .hljs-title, .hljs-section { color: #5856D6; }
+.hljs-name, .hljs-type, .hljs-built_in { color: #FF3B30; }
+.hljs-deletion { color: #FF3B30; background: rgba(255, 59, 48, 0.1); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }
+
+/* ========== Markdown 内容样式调整 ========== */
+.markdown-content > *:first-child { margin-top: 0; }
+.markdown-content > *:last-child { margin-bottom: 0; }
+
+/* ========== 防止代码块溢出 ========== */
+pre, code { max-width: 100%; word-wrap: break-word; white-space: pre-wrap; }
+pre { overflow-x: auto; }
+.hljs { white-space: pre-wrap; word-break: break-word; }
+
+/* ========== Cesium 基础样式 ========== */
+.cesium-container,
+.cesium-container > div,
+.cesium-viewer,
+.cesium-widget {
+  width: 100% !important;
+  height: 100% !important;
+}
+.cesium-container canvas,
+.cesium-viewer canvas,
+.cesium-widget canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+.cesium-viewer-bottom,
+.cesium-widget-credits {
+  display: none !important;
+}

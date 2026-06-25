@@ -1,0 +1,8 @@
+# SAM water segmentation (NAIP RGB+NIR). Installed into .venvs/sam/.
+# Required by service.py REQUIRED_SAM_WATER_PACKAGES.
+# Uses ViT-B weights (data/models/sam/sam_vit_b_01ec64.pth).
+# torch + torchvision installed separately via cu124 index (see setup-model-venvs.sh)
+# for GPU inference. sam venv uses Python 3.12 (cu124 has no cp314 wheels).
+segment-anything
+rasterio
+numpy

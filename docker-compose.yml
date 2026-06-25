@@ -1,0 +1,54 @@
+# geolens — two-container, single-origin.
+# web (nginx) serves the SPA and reverse-proxies API paths to agent:8000,
+# so the browser sees one origin (no CORS). Dev uses web/vite.config.ts proxy instead.
+#
+# Usage:
+#   cp .env.example .env  && fill values
+#   docker compose up --build
+#   open http://localhost:8080
+
+services:
+  agent:
+    build:
+      context: ./agent
+      dockerfile: Dockerfile
+    container_name: geolens-agent
+    restart: unless-stopped
+    # Exposed for direct debugging; nginx (web) is the normal entry point.
+    ports:
+      - "8000:8000"
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - DEEPSEEK_BASE_URL=${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      - DEEPSEEK_MODEL=${DEEPSEEK_MODEL:-deepseek-chat}
+      - GAODE=${GAODE}
+      - AI_WEBGIS_FRONTEND_ORIGINS=${AI_WEBGIS_FRONTEND_ORIGINS:-}
+      - AI_WEBGIS_CODER_TIMEOUT_SECONDS=${AI_WEBGIS_CODER_TIMEOUT_SECONDS:-60}
+      # Cloud-light path by default (no torch). Flip to 1 + set python for local heavy models.
+      - AI_WEBGIS_MOONDREAM_LOCAL=0
+      - AI_WEBGIS_MOONDREAM_MODEL=${AI_WEBGIS_MOONDREAM_MODEL:-moondream3-preview}
+      - AI_WEBGIS_MOONDREAM_API_KEY=${AI_WEBGIS_MOONDREAM_API_KEY:-}
+      - AI_WEBGIS_MOONDREAM_PYTHON=/app/.venvs/moondream/bin/python
+    volumes:
+      # generated/ + uploads/ persist across rebuilds
+      - ai-webgis-data:/app/public/data/ai-webgis-agent
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        # Vite inlines VITE_* at build time
+        - VITE_CESIUM_ION_TOKEN=${VITE_CESIUM_ION_TOKEN}
+        - VITE_TIANDITU_TOKEN=${VITE_TIANDITU_TOKEN}
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL:-}
+        - VITE_STANDALONE_URL=${VITE_STANDALONE_URL:-}
+    container_name: geolens-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - agent
+
+volumes:
+  ai-webgis-data:

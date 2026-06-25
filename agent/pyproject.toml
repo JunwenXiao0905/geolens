@@ -1,0 +1,30 @@
+[project]
+name = "ai-webgis-agent"
+version = "0.1.0"
+description = "FastAPI and LangGraph runtime for the x-dimension AI WebGIS Agent demo."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0",
+  "httpx>=0.27.0",
+  "langgraph>=0.2.0",
+  "langgraph-checkpoint-sqlite>=2.0.0",
+  "langgraph-cli[inmem]>=0.1.0",
+  "langchain-openai>=0.3.0",
+  "python-multipart>=0.0.9",
+  "pydantic>=2.8.0",
+  "pydantic-settings>=2.4.0",
+  "pyproj>=3.6.0",
+  "shapely>=2.0.0",
+  "uvicorn[standard]>=0.30.0",
+  "psycopg[binary,pool]>=3.2.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=1.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
