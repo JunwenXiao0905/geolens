@@ -42,9 +42,8 @@ export default defineConfig({
         ...PROXY,
         rewrite: () => '/system/health',
       },
-      // Runtime artifacts served by FastAPI (was app/data/.../generated route)
-      '/data/ai-webgis-agent/generated': PROXY,
-      '/data/ai-webgis-agent/uploads': PROXY,
+      // All map data (static + generated + uploads) served by FastAPI (single source)
+      '/data/ai-webgis-agent': PROXY,
     },
   },
   test: {

@@ -159,7 +159,7 @@ class JsonDatasetInventoryRepository:
 
     def __init__(self, repo_root: Path | None = None) -> None:
         self.repo_root = repo_root or default_repo_root()
-        self.public_root = self.repo_root / "public" / "data" / "ai-webgis-agent"
+        self.public_root = self.repo_root / "data" / "ai-webgis-agent"
         self.metadata_path = self.public_root / "metadata.json"
 
     def ensure_layout(self) -> None:

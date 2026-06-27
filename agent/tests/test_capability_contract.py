@@ -310,7 +310,7 @@ def test_tool_executor_poi_search_passes_query_limit_and_page():
 
 
 def test_coder_materialized_poi_buffer_writes_generated_geojson(tmp_path, monkeypatch):
-    generated_dir = tmp_path / "public" / "data" / "ai-webgis-agent" / "generated"
+    generated_dir = tmp_path / "data" / "ai-webgis-agent" / "generated"
     monkeypatch.setattr(analysis_service, "GENERATED_DATA_DIR", generated_dir)
 
     input_geojson = tmp_path / "amap-poi.geojson"
@@ -417,10 +417,10 @@ def test_code_execution_can_create_geojson_output_in_temp_workspace(tmp_path):
 
 
 def test_static_dataset_repository_uses_windows_project_root():
-    repo_root = Path(__file__).resolve().parents[3]
+    repo_root = Path(__file__).resolve().parents[1]
     dataset = StaticDatasetRepository().get("haidian_boundary")
 
-    assert dataset.file_path == repo_root / "public" / "data" / "ai-webgis-agent" / "haidian-boundary.geojson"
+    assert dataset.file_path == repo_root / "data" / "ai-webgis-agent" / "haidian-boundary.geojson"
     assert dataset.file_path.exists()
 
 
@@ -467,7 +467,7 @@ def test_upload_endpoint_returns_frontend_accessible_url(tmp_path):
     payload = response.json()["uploaded_dataset"]
     assert response.status_code == 201
     assert payload["source_url"].startswith("/data/ai-webgis-agent/uploads/")
-    assert (tmp_path / "public" / "data" / "ai-webgis-agent" / "uploads").exists()
+    assert (tmp_path / "data" / "ai-webgis-agent" / "uploads").exists()
 
 
 def test_planner_prompt_keeps_simple_poi_tasks_amap_only():

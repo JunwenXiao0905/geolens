@@ -25,13 +25,13 @@ COPY --from=builder /app/.venv /app/.venv
 COPY ai_webgis_agent ./ai_webgis_agent
 
 # 静态 demo GeoJSON（StaticDatasetRepository 经 backend_root() 读取）
-COPY public/data/ai-webgis-agent/*.geojson ./public/data/ai-webgis-agent/
+COPY data/ai-webgis-agent/*.geojson ./data/ai-webgis-agent/
 
 # Trusted imagery (catalog 生产读 /app/data/imagery/*.tif；tif gitignored 但 build context 有)
 COPY data/imagery/*.tif ./data/imagery/
 
 # 创建动态生成目录（generated / uploads；compose 用 volume 覆盖以持久化）
-RUN mkdir -p /app/public/data/ai-webgis-agent/uploads /app/public/data/ai-webgis-agent/generated
+RUN mkdir -p /app/data/ai-webgis-agent/uploads /app/data/ai-webgis-agent/generated
 
 # Moondream 云端 VLM (NAIP 视角 QA). 独立 venv 与主服务隔离,避免 kestrel/torch 污染服务进程.
 # --no-deps moondream 避开 kestrel→torch(云端只走 stdlib+PIL,见 cloud_vl.py).

@@ -76,7 +76,7 @@ async def migrate() -> None:
                     "description": "北京市海淀区行政边界示例 GeoJSON。",
                     "geometry_type": "polygon",
                     "source_url": "/data/ai-webgis-agent/haidian-boundary.geojson",
-                    "file_path": str(REPO_ROOT / "public" / "data" / "ai-webgis-agent" / "haidian-boundary.geojson"),
+                    "file_path": str(REPO_ROOT / "data" / "ai-webgis-agent" / "haidian-boundary.geojson"),
                     "bounds": "BOX(116.0498046875 39.88671875,116.3955078125 40.1611328125)",
                     "style": json.dumps({
                         "strokeColor": "#EF4444",
@@ -93,7 +93,7 @@ async def migrate() -> None:
                     "description": "北京市海淀区学校点位示例 GeoJSON，来源于本地准备的 AMap POI 数据。",
                     "geometry_type": "point",
                     "source_url": "/data/ai-webgis-agent/haidian-schools-amap.geojson",
-                    "file_path": str(REPO_ROOT / "public" / "data" / "ai-webgis-agent" / "haidian-schools-amap.geojson"),
+                    "file_path": str(REPO_ROOT / "data" / "ai-webgis-agent" / "haidian-schools-amap.geojson"),
                     "bounds": "BOX(116.10745 39.895786,116.379128 40.13581)",
                     "style": json.dumps({
                         "strokeColor": "#2563EB",
@@ -136,8 +136,8 @@ async def migrate() -> None:
             # 3. Import features
             print("Importing static dataset features...")
             feature_files = [
-                ("haidian_boundary", REPO_ROOT / "public" / "data" / "ai-webgis-agent" / "haidian-boundary.geojson"),
-                ("haidian_school_poi", REPO_ROOT / "public" / "data" / "ai-webgis-agent" / "haidian-schools-amap.geojson"),
+                ("haidian_boundary", REPO_ROOT / "data" / "ai-webgis-agent" / "haidian-boundary.geojson"),
+                ("haidian_school_poi", REPO_ROOT / "data" / "ai-webgis-agent" / "haidian-schools-amap.geojson"),
             ]
 
             for dataset_id, file_path in feature_files:

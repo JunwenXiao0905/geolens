@@ -13,7 +13,6 @@ from fastapi.staticfiles import StaticFiles
 
 from .core import get_settings, close_db_pool, setup_logging, set_correlation_ids
 from .modules import session_router, upload_router, dataset_router, system_router, langgraph_router
-from .modules.analysis.service import GENERATED_DATA_DIR
 from .modules.amap.route_cache import get_route
 from .dependencies import get_upload_repository
 
@@ -79,21 +78,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.mount(
-    "/data/ai-webgis-agent/generated",
-    StaticFiles(directory=str(GENERATED_DATA_DIR), check_dir=False),
-    name="generated-data",
-)
-
-# Uploaded datasets are written by the agent under
-# <backend_root>/public/data/ai-webgis-agent/uploads and served back to the browser
-# (no Next.js to serve the public/ tree, unlike the original x-dimension layout).
+# Single source of truth for all map data served to the browser: static demo
+# GeoJSON + generated analysis outputs + uploads, all under one root. nginx/vite
+# reverse-proxy the whole /data/ai-webgis-agent/* prefix here (see web/nginx.conf,
+# web/vite.config.ts), so web/public no longer holds a duplicate copy.
 from .lib.paths import backend_root as _backend_root
 
 app.mount(
-    "/data/ai-webgis-agent/uploads",
-    StaticFiles(directory=str(_backend_root() / "public" / "data" / "ai-webgis-agent" / "uploads"), check_dir=False),
-    name="uploads-data",
+    "/data/ai-webgis-agent",
+    StaticFiles(directory=str(_backend_root() / "data" / "ai-webgis-agent"), check_dir=False),
+    name="map-data",
 )
 
 

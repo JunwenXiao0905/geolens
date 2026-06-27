@@ -16,7 +16,7 @@ def backend_root() -> Path:
     """The agent backend root.
 
     Contains ``pyproject.toml``, ``ai_webgis_agent/``, ``data/`` (imagery/models),
-    ``.venvs/`` (model venvs), and ``public/data/ai-webgis-agent/`` (static demo
+    ``.venvs/`` (model venvs), and ``data/ai-webgis-agent/`` (static demo
     GeoJSON + generated/upload runtime artifacts).
     """
     env = os.environ.get("AI_WEBGIS_BACKEND_ROOT")

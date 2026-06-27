@@ -402,6 +402,84 @@
         "strokeWidth": 2.0
       }
     },
+    "uploaded_4fb7a6a92069": {
+      "aliases": [],
+      "bounds": {
+        "east": 116.3005,
+        "north": 39.9005,
+        "south": 39.899499999999996,
+        "west": 116.2995
+      },
+      "description": "User uploaded schools GeoJSON dataset.",
+      "feature_count": 1,
+      "geometry_type": "point",
+      "id": "uploaded_4fb7a6a92069",
+      "layer_id": "uploaded-schools-4fb7a6a9",
+      "name": "schools",
+      "provenance": {
+        "original_filename": "schools.geojson"
+      },
+      "source_type": "uploaded",
+      "source_url": "/data/ai-webgis-agent/uploads/4fb7a6a9-schools.geojson",
+      "style": {
+        "fillColor": "#14B8A6",
+        "fillOpacity": 0.92,
+        "strokeColor": "#0F766E",
+        "strokeWidth": 2.0
+      }
+    },
+    "uploaded_7609edde704c": {
+      "aliases": [],
+      "bounds": {
+        "east": 116.3005,
+        "north": 39.9005,
+        "south": 39.899499999999996,
+        "west": 116.2995
+      },
+      "description": "User uploaded schools GeoJSON dataset.",
+      "feature_count": 1,
+      "geometry_type": "point",
+      "id": "uploaded_7609edde704c",
+      "layer_id": "uploaded-schools-7609edde",
+      "name": "schools",
+      "provenance": {
+        "original_filename": "schools.geojson"
+      },
+      "source_type": "uploaded",
+      "source_url": "/data/ai-webgis-agent/uploads/7609edde-schools.geojson",
+      "style": {
+        "fillColor": "#14B8A6",
+        "fillOpacity": 0.92,
+        "strokeColor": "#0F766E",
+        "strokeWidth": 2.0
+      }
+    },
+    "uploaded_c562d09e636c": {
+      "aliases": [],
+      "bounds": {
+        "east": 116.3005,
+        "north": 39.9005,
+        "south": 39.899499999999996,
+        "west": 116.2995
+      },
+      "description": "User uploaded schools GeoJSON dataset.",
+      "feature_count": 1,
+      "geometry_type": "point",
+      "id": "uploaded_c562d09e636c",
+      "layer_id": "uploaded-schools-c562d09e",
+      "name": "schools",
+      "provenance": {
+        "original_filename": "schools.geojson"
+      },
+      "source_type": "uploaded",
+      "source_url": "/data/ai-webgis-agent/uploads/c562d09e-schools.geojson",
+      "style": {
+        "fillColor": "#14B8A6",
+        "fillOpacity": 0.92,
+        "strokeColor": "#0F766E",
+        "strokeWidth": 2.0
+      }
+    },
     "uploaded_c56c180bba59": {
       "aliases": [],
       "bounds": {

@@ -1,5 +1,3 @@
-import '@/lib/cesium-config';
-
 import * as Cesium from 'cesium';
 import type {
   AiWebgisLayerState,

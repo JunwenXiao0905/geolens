@@ -18,7 +18,7 @@ from ai_webgis_agent.lib.paths import backend_root
 
 REPO_ROOT = backend_root()
 
-GENERATED_DATA_DIR = REPO_ROOT / "public" / "data" / "ai-webgis-agent" / "generated"
+GENERATED_DATA_DIR = REPO_ROOT / "data" / "ai-webgis-agent" / "generated"
 GENERATED_DATA_URL_PREFIX = "/data/ai-webgis-agent/generated"
 WGS84_CRS = "EPSG:4326"
 BUFFER_CRS = "EPSG:3857"
@@ -172,9 +172,8 @@ async def generate_buffer_analysis_async(
         GENERATED_DATA_DIR.name == "generated"
         and GENERATED_DATA_DIR.parent.name == "ai-webgis-agent"
         and GENERATED_DATA_DIR.parent.parent.name == "data"
-        and GENERATED_DATA_DIR.parent.parent.parent.name == "public"
     ):
-        JsonDatasetInventoryRepository(GENERATED_DATA_DIR.parents[3]).register_generated_dataset(
+        JsonDatasetInventoryRepository(GENERATED_DATA_DIR.parents[2]).register_generated_dataset(
             dataset_id=f"generated_{safe_run_id}_{dataset_key}_buffer".replace("-", "_"),
             layer_id=f"{dataset.layer_id}-buffer-{safe_run_id[:8]}",
             name=f"{dataset.name} {distance_meters:g}米缓冲区",

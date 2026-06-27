@@ -28,7 +28,7 @@ class EmptyUploadRepository:
 
 
 def _materialize_poi(tmp_path, monkeypatch) -> tuple[dict, JsonDatasetInventoryRepository]:
-    generated_dir = tmp_path / "public" / "data" / "ai-webgis-agent" / "generated"
+    generated_dir = tmp_path / "data" / "ai-webgis-agent" / "generated"
     monkeypatch.setattr(poi_materialization, "GENERATED_DATA_DIR", generated_dir)
     monkeypatch.setattr(poi_materialization, "GENERATED_DATA_URL_PREFIX", "/data/ai-webgis-agent/generated")
 
@@ -64,8 +64,8 @@ def _use_static_inventory_repo(monkeypatch, inventory: JsonDatasetInventoryRepos
 def _copy_public_dataset(tmp_path: Path, source_url: str) -> None:
     public_prefix = "/data/ai-webgis-agent/"
     relative = source_url.removeprefix(public_prefix)
-    source_path = Path(__file__).resolve().parents[3] / "public" / "data" / "ai-webgis-agent" / relative
-    target_path = tmp_path / "public" / "data" / "ai-webgis-agent" / relative
+    source_path = Path(__file__).resolve().parents[1] / "data" / "ai-webgis-agent" / relative
+    target_path = tmp_path / "data" / "ai-webgis-agent" / relative
     target_path.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source_path, target_path)
 
@@ -119,13 +119,13 @@ def test_static_coverage_datasets_are_discoverable_without_private_paths(tmp_pat
     assert resolved["provenance"]["result_kind"] == "imagery_coverage"
     assert resolved["provenance"]["imagery_id"] == "naip_water_test"
     assert "target_segment_water" in resolved["provenance"]["supported_tasks"]
-    assert not _contains_private_path(resolved, str(Path(__file__).resolve().parents[3]))
+    assert not _contains_private_path(resolved, str(Path(__file__).resolve().parents[1]))
     assert "raster_path" not in json.dumps(resolved, ensure_ascii=False)
 
 
 def test_metadata_json_contains_only_frontend_safe_public_fields(tmp_path, monkeypatch):
     _materialize_poi(tmp_path, monkeypatch)
-    metadata_path = tmp_path / "public" / "data" / "ai-webgis-agent" / "metadata.json"
+    metadata_path = tmp_path / "data" / "ai-webgis-agent" / "metadata.json"
 
     payload = json.loads(metadata_path.read_text(encoding="utf-8"))
 

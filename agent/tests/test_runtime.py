@@ -3,7 +3,7 @@ from unittest.mock import patch
 from pathlib import Path
 from fastapi.testclient import TestClient
 
-from ai_webgis_agent.config import RuntimeSettings
+from ai_webgis_agent.core import RuntimeSettings
 from ai_webgis_agent.datasets import DatasetCatalogError, DatasetMetadata, DatasetValidationError, get_dataset
 from ai_webgis_agent.analysis import generate_buffer_analysis
 from ai_webgis_agent.main import app, uploads
@@ -14,7 +14,7 @@ from ai_webgis_agent.sse import event_to_sse
 from ai_webgis_agent.selection import ToolSelection, get_selected_dataset, parse_buffer_distance, select_tool
 from ai_webgis_agent.store import RunStore
 from ai_webgis_agent.tools import create_fit_dataset_bounds_action, create_load_dataset_action
-from ai_webgis_agent.uploads import UploadedDatasetRegistry
+from ai_webgis_agent.implementations import InMemoryUploadRepository
 from ai_webgis_agent.dependencies import get_dataset_repository, get_session_repository
 
 
@@ -203,8 +203,8 @@ def test_selector_matches_school_poi_default_buffer_distance():
     assert selection.distance_meters == 1000
 
 
-def test_selector_matches_uploaded_dataset_reference():
-    registry = UploadedDatasetRegistry()
+def test_selector_matches_uploaded_dataset_reference(tmp_path):
+    registry = InMemoryUploadRepository(tmp_path)
     settings = RuntimeSettings()
     uploaded = registry.create(
         filename="schools.geojson",

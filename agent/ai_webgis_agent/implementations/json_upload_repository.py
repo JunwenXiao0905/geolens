@@ -62,9 +62,9 @@ class JsonUploadRepository(UploadRepository):
 
     def __init__(self, repo_root: Path) -> None:
         self._repo_root = repo_root
-        self._data_dir = repo_root / "agents" / "data"
+        self._data_dir = repo_root / "var"
         self._manifest_path = self._data_dir / "upload_manifest.json"
-        self._uploads_dir = repo_root / "public" / "data" / "ai-webgis-agent" / "uploads"
+        self._uploads_dir = repo_root / "data" / "ai-webgis-agent" / "uploads"
         self._manifest = self._load_manifest()
 
     def _load_manifest(self) -> dict:

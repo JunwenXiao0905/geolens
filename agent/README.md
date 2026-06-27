@@ -1,36 +1,55 @@
-# AI WebGIS Agent Runtime
+# GeoLens — Agent Runtime
 
-FastAPI + LangGraph (self-built API) runtime for the x-dimension AI WebGIS Agent demo.
+FastAPI + LangGraph (self-built LangGraph API on `/threads/*`) backend for the
+GeoLens AI WebGIS Agent. Part of the `geolens` monorepo (`../web/` is the Vite SPA).
 
-## Run
+## Run (local dev)
 
 ```bash
-# Backend (port 2024)
-cd agents/ai-webgis-agent
+cd agent
+cp ../.env.example ../.env          # fill DEEPSEEK_API_KEY + GAODE (+ optional model keys)
 uv run uvicorn ai_webgis_agent.main:app --host 0.0.0.0 --port 2024
 
-# Health check
+# health
 curl http://127.0.0.1:2024/system/health
-
-# Frontend (port 3000, from repo root)
-pnpm dev
 ```
 
-Next.js proxies `app/api/langgraph/[[...path]]` → `http://127.0.0.1:2024`.
+The web dev server (`../web/`, `pnpm dev` on :5173) proxies `/api/langgraph/*` →
+`localhost:2024/threads/*` plus the other `/api/*` and `/data/.../generated|uploads`
+routes (see `../web/vite.config.ts`). In production the nginx container
+reverse-proxies the same paths so the browser sees one origin (no CORS).
 
-Requires `DEEPSEEK_API_KEY` and `GAODE` in `.env` (both gitignored).
+## Configuration
 
-## Docs
+Runtime keys live in `../.env` (gitignored): `DEEPSEEK_API_KEY`, `GAODE`, and the
+optional heavy-model vars (`AI_WEBGIS_SAM_*`, `AI_WEBGIS_MOONDREAM_*`,
+`AI_WEBGIS_GEOAI_*`). Cesium / 天地图 tokens are build-time `VITE_*` in the same file.
+See `../.env.example`.
 
-- **`../../CLAUDE.md`** — auto-loaded cross-session entry point (run, status, known issues, key files)
-- **`../../docs/ai-webgis-agent/ARCHITECTURE.md`** — authoritative design doc
-- **`../../docs/ai-webgis-agent/DECISIONS.md`** — key decisions & why
-- **`../../docs/ai-webgis-agent/DEMO-ACCEPTANCE.md`** — demo verification checklist
-- **`../../docs/ai-webgis-agent/technical/`** — deeper sub-topics (graph-structure, agents, data)
+Backend root and data dirs resolve through
+`ai_webgis_agent/lib/paths.py: backend_root()` (Docker `/app`, local `agent/`).
+
+## Heavy vision models (optional, local-only)
+
+Building recognition (WHU via geoai), water segmentation (SAM ViT-B), and local
+moondream run in isolated venvs via a subprocess boundary:
+
+```bash
+bash scripts/setup-model-venvs.sh          # builds .venvs/{geoai,sam,moondream}
+```
+
+The default deploy is cloud-light (`AI_WEBGIS_MOONDREAM_LOCAL=0`): DeepSeek + 高德 +
+moondream cloud — no torch needed. SAM/geoai require a machine with enough RAM
+(peak inference ~1 GB).
 
 ## Test
 
 ```bash
-cd agents/ai-webgis-agent
+cd agent
 uv run --extra test pytest -q
 ```
+
+## Docs
+
+- `docs/target-recognition-design.md` — target-recognition (SAM / geoai) design.
+- `../README.md` — overall architecture + the two-container layout.

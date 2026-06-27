@@ -141,7 +141,7 @@ def materialize_poi_search_result(result: dict) -> dict | None:
     bounds = _bounds_for_points(wgs_points)
     source_url = f"{GENERATED_DATA_URL_PREFIX}/{file_name}"
 
-    inventory = JsonDatasetInventoryRepository(GENERATED_DATA_DIR.parents[3])
+    inventory = JsonDatasetInventoryRepository(GENERATED_DATA_DIR.parents[2])
     inventory.register_generated_dataset(
         dataset_id=f"amap_poi_{digest}",
         layer_id=layer_id,

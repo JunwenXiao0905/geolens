@@ -29,7 +29,7 @@ def _generated_source_url(file_path: Path) -> str:
     try:
         relative = resolved.relative_to(generated_root)
     except ValueError as exc:
-        raise TargetRecognitionOutputError("生成结果必须位于 public/data/ai-webgis-agent/generated 目录下") from exc
+        raise TargetRecognitionOutputError("生成结果必须位于 data/ai-webgis-agent/generated 目录下") from exc
     if ".." in relative.parts:
         raise TargetRecognitionOutputError("生成结果路径不安全")
     return f"{GENERATED_DATA_URL_PREFIX}/{relative.as_posix()}"

@@ -22,7 +22,7 @@ class DatasetValidationError(FileNotFoundError):
 from ai_webgis_agent.lib.paths import backend_root
 
 # Backend root (Docker /app, or local agent/). Static demo GeoJSONs live under
-# <backend_root>/public/data/ai-webgis-agent/.
+# <backend_root>/data/ai-webgis-agent/.
 REPO_ROOT = backend_root()
 
 
@@ -33,7 +33,7 @@ _HAIDIAN_BOUNDARY = DatasetMetadata(
     description="北京市海淀区行政边界示例 GeoJSON。",
     geometry_type="polygon",
     source_url="/data/ai-webgis-agent/haidian-boundary.geojson",
-    file_path=REPO_ROOT / "public" / "data" / "ai-webgis-agent" / "haidian-boundary.geojson",
+    file_path=REPO_ROOT / "data" / "ai-webgis-agent" / "haidian-boundary.geojson",
     style=GeoJsonLayerStyle(
         strokeColor="#EF4444",
         fillColor="#F97316",
@@ -56,7 +56,7 @@ _HAIDIAN_SCHOOL_POI = DatasetMetadata(
     description="北京市海淀区学校点位示例 GeoJSON，来源于本地准备的 AMap POI 数据。",
     geometry_type="point",
     source_url="/data/ai-webgis-agent/haidian-schools-amap.geojson",
-    file_path=REPO_ROOT / "public" / "data" / "ai-webgis-agent" / "haidian-schools-amap.geojson",
+    file_path=REPO_ROOT / "data" / "ai-webgis-agent" / "haidian-schools-amap.geojson",
     style=GeoJsonLayerStyle(
         strokeColor="#2563EB",
         fillColor="#F59E0B",
@@ -86,7 +86,7 @@ _WHU_BUILDING_COVERAGE = DatasetMetadata(
     description="WHU building demo raster coverage polygon for the target-recognition MVP.",
     geometry_type="polygon",
     source_url="/data/ai-webgis-agent/whu-building-coverage.geojson",
-    file_path=REPO_ROOT / "public" / "data" / "ai-webgis-agent" / "whu-building-coverage.geojson",
+    file_path=REPO_ROOT / "data" / "ai-webgis-agent" / "whu-building-coverage.geojson",
     style=GeoJsonLayerStyle(
         strokeColor="#15803D",
         fillColor="#22C55E",
@@ -125,7 +125,7 @@ _NAIP_WATER_COVERAGE = DatasetMetadata(
     description="NAIP water demo raster coverage polygon for the target-recognition MVP.",
     geometry_type="polygon",
     source_url="/data/ai-webgis-agent/naip-water-coverage.geojson",
-    file_path=REPO_ROOT / "public" / "data" / "ai-webgis-agent" / "naip-water-coverage.geojson",
+    file_path=REPO_ROOT / "data" / "ai-webgis-agent" / "naip-water-coverage.geojson",
     style=GeoJsonLayerStyle(
         strokeColor="#0369A1",
         fillColor="#38BDF8",

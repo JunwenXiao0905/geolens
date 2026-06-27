@@ -100,10 +100,7 @@ async def get_upload_repository_async() -> UploadRepository:
     global _upload_repo_async
     if _upload_repo_async is None:
         pool = await get_db_pool()
-        if os.environ.get("PYTHONUNBUFFERED") == "1" and Path("/app/ai_webgis_agent").exists():
-            repo_root = Path("/app")
-        else:
-            repo_root = Path(__file__).resolve().parents[3]
+        repo_root = backend_root()
         _upload_repo_async = PostGISUploadRepository(pool, repo_root)
     return _upload_repo_async
 

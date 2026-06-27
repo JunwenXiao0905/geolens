@@ -44,7 +44,7 @@ from ai_webgis_agent.tools.code_tools import CODE_TOOLS
 
 from ai_webgis_agent.lib.paths import backend_root
 
-DEFAULT_GENERATED_WORKSPACE = backend_root() / "public" / "data" / "ai-webgis-agent" / "generated" / "coder-workspaces"
+DEFAULT_GENERATED_WORKSPACE = backend_root() / "data" / "ai-webgis-agent" / "generated" / "coder-workspaces"
 
 
 def parse_editblocks(content: str) -> list[tuple[str, str, str]]:

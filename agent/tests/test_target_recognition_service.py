@@ -21,7 +21,7 @@ from ai_webgis_agent.prompts.reviewer import review_coder_result
 
 
 def _generated_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    generated_dir = tmp_path / "public" / "data" / "ai-webgis-agent" / "generated"
+    generated_dir = tmp_path / "data" / "ai-webgis-agent" / "generated"
     generated_dir.mkdir(parents=True, exist_ok=True)
     monkeypatch.setattr(target_outputs, "GENERATED_DATA_DIR", generated_dir)
     monkeypatch.setattr(target_outputs, "GENERATED_DATA_URL_PREFIX", "/data/ai-webgis-agent/generated")

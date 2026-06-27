@@ -268,12 +268,11 @@ def trusted_read_roots(
     repo_root: str | Path | None = None,
 ) -> list[Path]:
     root = Path(repo_root) if repo_root else _default_repo_root()
-    public_data_root = root / "public" / "data" / "ai-webgis-agent"
+    public_data_root = root / "data" / "ai-webgis-agent"
     roots = [
         public_data_root,
         public_data_root / "generated",
         public_data_root / "uploads",
-        root / "agents" / "data" / "uploads",
     ]
     if working_dir:
         roots.append(Path(working_dir))
@@ -287,7 +286,7 @@ def trusted_write_roots(
     repo_root: str | Path | None = None,
 ) -> list[Path]:
     root = Path(repo_root) if repo_root else _default_repo_root()
-    public_data_root = root / "public" / "data" / "ai-webgis-agent"
+    public_data_root = root / "data" / "ai-webgis-agent"
     roots = [public_data_root / "generated"]
     if working_dir:
         roots.append(Path(working_dir))

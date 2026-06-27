@@ -158,7 +158,6 @@ class PostGISUploadRepository(UploadRepository):
         # Write file to disk (for frontend URL serving)
         upload_dir = (
             self._repo_root
-            / "public"
             / "data"
             / "ai-webgis-agent"
             / settings.ai_webgis_upload_dirname
