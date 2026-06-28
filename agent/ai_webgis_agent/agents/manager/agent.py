@@ -31,9 +31,9 @@ from ai_webgis_agent.modules.target_recognition import (
     resolve_frontend_target_context,
 )
 from ai_webgis_agent.model.llm import create_llm
-from ai_webgis_agent.prompts.manager import MANAGER_SYSTEM_PROMPT
+from .prompt import MANAGER_SYSTEM_PROMPT
 from ai_webgis_agent.prompts.capabilities import TARGET_TASK_TYPES
-from ai_webgis_agent.prompts.planner import PLANNER_SYSTEM_PROMPT
+from .planner import PLANNER_SYSTEM_PROMPT
 from ai_webgis_agent.lib.guardrails import (
     GuardrailFailure,
     GuardrailFailureKind,
