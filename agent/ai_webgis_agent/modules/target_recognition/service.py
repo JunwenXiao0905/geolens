@@ -508,6 +508,12 @@ def _backend_root() -> Path:
     return backend_root()
 
 
+def _venv_python(venv_name: str) -> Path:
+    """Resolve a model venv's python (cross-platform). See paths.venv_python_exe."""
+    from ai_webgis_agent.lib.paths import backend_root, venv_python_exe
+    return venv_python_exe(backend_root() / ".venvs" / venv_name)
+
+
 def _safe_id(value: str) -> str:
     cleaned = "".join(char.lower() if char.isalnum() else "-" for char in str(value))
     return "-".join(part for part in cleaned.split("-") if part)[:64] or "run"
@@ -532,7 +538,7 @@ def _geoai_runner(request: TargetRecognitionRequest) -> TargetRecognitionRunnerR
         return budget_result
 
     backend_root = _backend_root()
-    default_python = backend_root / ".venvs/geoai" / "Scripts" / "python.exe"
+    default_python = _venv_python("geoai")
     python_exe = Path(os.getenv("AI_WEBGIS_GEOAI_PYTHON", str(default_python)))
     script_path = backend_root / "scripts" / "run_whu_building_geoai.py"
     preflight_result = _preflight_geoai_environment(
@@ -605,7 +611,7 @@ def _default_sam_water_model_runner(
     sam_python = os.getenv("AI_WEBGIS_SAM_PYTHON")
     sam_weights = os.getenv("AI_WEBGIS_SAM_WEIGHTS")
     sam_model_type = os.getenv("AI_WEBGIS_SAM_MODEL_TYPE", "vit_b")
-    python_exe = Path(sam_python) if sam_python else backend_root / ".venvs/sam" / "Scripts" / "python.exe"
+    python_exe = Path(sam_python) if sam_python else _venv_python("sam")
     script_path = backend_root / "scripts" / "run_naip_water_sam.py"
     if not request.raster_path.exists():
         return _failure(
@@ -811,7 +817,7 @@ def _default_naip_preview_renderer(
         or os.getenv("AI_WEBGIS_SAM_PYTHON")
         or os.getenv("AI_WEBGIS_GEOAI_PYTHON")
     )
-    python_exe = Path(preview_python) if preview_python else backend_root / ".venvs/geoai" / "Scripts" / "python.exe"
+    python_exe = Path(preview_python) if preview_python else _venv_python("geoai")
     script_path = backend_root / "scripts" / "render_naip_roi_preview.py"
     if not request.raster_path.exists():
         return _failure(
@@ -947,7 +953,7 @@ def _default_moondream_model_runner(
     moondream_python = os.getenv("AI_WEBGIS_MOONDREAM_PYTHON")
     moondream_model = os.getenv("AI_WEBGIS_MOONDREAM_MODEL")
     moondream_api_key = os.getenv("AI_WEBGIS_MOONDREAM_API_KEY") or os.getenv("MOONDREAM_API_KEY")
-    python_exe = Path(moondream_python) if moondream_python else backend_root / ".venvs/moondream" / "Scripts" / "python.exe"
+    python_exe = Path(moondream_python) if moondream_python else _venv_python("moondream")
     script_path = backend_root / "scripts" / "run_moondream_naip_qa.py"
     if not preview_path.exists():
         return _failure("Moondream 预览图不可用，无法执行当前视角描述。", events)

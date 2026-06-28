@@ -58,7 +58,8 @@ docker compose up --build           # http://localhost:8080
 See [`.env.example`](./.env.example). Highlights:
 
 - **agent**: `DEEPSEEK_API_KEY`, `GAODE` (高德), `AI_WEBGIS_FRONTEND_ORIGINS`,
-  `AI_WEBGIS_DATA_DIR` / `AI_WEBGIS_RUNTIME_DATA_DIR`, plus SAM/Moondream/GeoAI model config.
+  `AI_WEBGIS_BACKEND_ROOT` (data-dir root; defaults to Docker `/app` or local `agent/`),
+  plus SAM/Moondream/GeoAI model config.
 - **web** (build-time `VITE_*`): `VITE_CESIUM_ION_TOKEN`, `VITE_TIANDITU_TOKEN`,
   `VITE_API_BASE_URL` (empty = same-origin).
 
@@ -75,8 +76,9 @@ bash scripts/setup-model-venvs.sh           # builds .venvs/{geoai,sam,moondream
 # SAM weights: download sam_vit_b_01ec64.pth into agent/data/models/sam/
 ```
 
-See `CLAUDE.md` (ported from x-dimension) for the full agent runbook: SSE protocol,
-thread-id strategy, interrupt flow, unified timeline, model-venv Python versions.
+See [`agent/README.md`](./agent/README.md) for the backend runbook (local dev, proxy
+behavior, health check). The SSE protocol / thread-id / interrupt details currently
+live inline in `agent/ai_webgis_agent/modules/langgraph_api/router.py`.
 
 ## Project layout
 

@@ -30,8 +30,10 @@ services:
       - AI_WEBGIS_MOONDREAM_API_KEY=${AI_WEBGIS_MOONDREAM_API_KEY:-}
       - AI_WEBGIS_MOONDREAM_PYTHON=/app/.venvs/moondream/bin/python
     volumes:
-      # generated/ + uploads/ persist across rebuilds
-      - ai-webgis-data:/app/public/data/ai-webgis-agent
+      # generated/ + uploads/ + metadata.json persist across rebuilds.
+      # Named volume seeds from the image's baked static *.geojson on first run;
+      # to refresh baked static data after an image change, run `docker compose down -v`.
+      - ai-webgis-data:/app/data/ai-webgis-agent
 
   web:
     build:

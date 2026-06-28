@@ -1,7 +1,4 @@
 from functools import lru_cache
-import os
-from pathlib import Path
-import sqlite3
 
 from fastapi import Depends
 
@@ -32,11 +29,10 @@ def get_checkpointer():
     from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
     import aiosqlite
 
-    # checkpoints.db lives in the backend root (agents/ai-webgis-agent/)
-    if os.environ.get("PYTHONUNBUFFERED") == "1" and Path("/app/ai_webgis_agent").exists():
-        db_path = Path("/app/checkpoints.db")
-    else:
-        db_path = Path(__file__).resolve().parents[1] / "checkpoints.db"
+    # checkpoints.db lives in the backend root — single source of truth for the
+    # data dir (backend_root() already detects Docker /app vs local layout), so we
+    # no longer need a separate PYTHONUNBUFFERED-based Docker probe here.
+    db_path = backend_root() / "checkpoints.db"
 
     conn = aiosqlite.connect(str(db_path), check_same_thread=False)
     return AsyncSqliteSaver(conn)

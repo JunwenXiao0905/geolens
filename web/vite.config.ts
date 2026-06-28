@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import vitePluginCesium from 'vite-plugin-cesium';
 
-// Local dev: where the FastAPI agent listens (CLAUDE.md: --port 2024).
+// Local dev: where the FastAPI agent listens (--port 2024).
 const AGENT_TARGET = process.env.VITE_AGENT_TARGET || 'http://localhost:2024';
 
 // Replicates x-dimension's app/api/langgraph/[[...path]]/route.ts rewrite:
