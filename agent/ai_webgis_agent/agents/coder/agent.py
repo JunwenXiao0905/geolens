@@ -17,7 +17,7 @@ from langchain_core.messages import HumanMessage, AIMessage
 from ai_webgis_agent.core import get_settings, set_correlation_ids
 from ai_webgis_agent.core.observability import annotate_tool_events, correlation_meta
 from ai_webgis_agent.graph.state import MainState
-from ai_webgis_agent.modules.analysis import BufferAnalysisError, generate_buffer_analysis_async
+from .analysis import BufferAnalysisError, generate_buffer_analysis_async
 from ai_webgis_agent.modules.target_recognition import is_target_recognition_task
 from ai_webgis_agent.modules.target_recognition.service import TargetRecognitionError, run_target_recognition
 from ai_webgis_agent.model.llm import create_llm

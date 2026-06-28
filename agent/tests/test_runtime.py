@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from ai_webgis_agent.core import RuntimeSettings
 from ai_webgis_agent.implementations.dataset_access import DatasetCatalogError, DatasetMetadata, DatasetValidationError, get_dataset
-from ai_webgis_agent.modules.analysis.service import generate_buffer_analysis
+from ai_webgis_agent.agents.coder.analysis import generate_buffer_analysis
 from ai_webgis_agent.main import app, uploads
 from ai_webgis_agent.lib import paths
 from ai_webgis_agent.modules.target_recognition.catalog import get_trusted_imagery
