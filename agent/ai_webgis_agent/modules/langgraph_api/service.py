@@ -19,7 +19,7 @@ from ai_webgis_agent.core.observability import (
     record_recent_run_summary,
     sanitize_diagnostics,
 )
-from ai_webgis_agent.modules.workflow.tools import create_fit_dataset_bounds_action, create_load_dataset_action
+from ai_webgis_agent.capabilities.map_actions import create_fit_dataset_bounds_action, create_load_dataset_action
 from ai_webgis_agent.utils.message_filter import timeline_assistant_text, timeline_map_action, timeline_user
 
 from .schemas import RunRequest

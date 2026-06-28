@@ -12,7 +12,7 @@ from ai_webgis_agent.modules.target_recognition.catalog import get_trusted_image
 from ai_webgis_agent.schemas import ClarificationOption, ClarifyEvent, GeoJsonLayerStyle
 from ai_webgis_agent.lib.sse_format import event_to_sse
 from ai_webgis_agent.lib.selection import ToolSelection, get_selected_dataset, parse_buffer_distance, select_tool
-from ai_webgis_agent.tools import create_fit_dataset_bounds_action, create_load_dataset_action
+from ai_webgis_agent.capabilities.map_actions import create_fit_dataset_bounds_action, create_load_dataset_action
 from ai_webgis_agent.implementations import InMemoryUploadRepository
 from ai_webgis_agent.dependencies import get_dataset_repository
 

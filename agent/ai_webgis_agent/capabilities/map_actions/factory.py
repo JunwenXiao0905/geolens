@@ -1,13 +1,14 @@
+"""Map-action factories: build frontend map actions (load/fit) from datasets.
+
+Pure construction — no routing, no LLM. Shared by CoderAgent (data-export path)
+and the LangGraph service (dataset-selection fast-path).
+"""
 from ai_webgis_agent.schemas import (
-    AnalysisMetric,
     FitBoundsAction,
     GeoJsonLayerSource,
-    GeoJsonLayerStyle,
     LoadGeoJsonLayerAction,
-    ShowAnalysisSummaryAction,
 )
 from ai_webgis_agent.repositories import DatasetMetadata, UploadedDatasetMetadata
-from ai_webgis_agent.modules.analysis.service import BufferAnalysisResult
 from ai_webgis_agent.implementations.dataset_access import get_dataset, validate_dataset_file
 
 
@@ -79,44 +80,4 @@ def create_fit_dataset_bounds_action(dataset_id: str, uploaded_dataset: Uploaded
         type="fit_bounds",
         bounds=target_dataset.bounds,
         padding=24,
-    )
-
-
-def create_load_buffer_result_action(result: BufferAnalysisResult) -> LoadGeoJsonLayerAction:
-    return LoadGeoJsonLayerAction(
-        type="load_geojson_layer",
-        layerId=result.layer_id,
-        layerName=result.layer_name,
-        source=GeoJsonLayerSource(
-            kind="url",
-            url=result.source_url,
-            metadata={
-                "resultKind": "generated_analysis",
-                "generated": True,
-            },
-        ),
-        style=GeoJsonLayerStyle(
-            strokeColor="#DC2626",
-            fillColor="#F97316",
-            strokeWidth=2,
-            fillOpacity=0.32,
-        ),
-        bounds=result.bounds,
-    )
-
-
-def create_fit_buffer_bounds_action(result: BufferAnalysisResult) -> FitBoundsAction:
-    return FitBoundsAction(type="fit_bounds", bounds=result.bounds, padding=32)
-
-
-def create_buffer_summary_action(result: BufferAnalysisResult) -> ShowAnalysisSummaryAction:
-    return ShowAnalysisSummaryAction(
-        type="show_analysis_summary",
-        title="缓冲区分析完成",
-        summary=f"已基于 {result.input_feature_count} 个点位生成 {result.distance_meters:g} 米缓冲区。",
-        metrics=[
-            AnalysisMetric(label="输入要素", value=str(result.input_feature_count)),
-            AnalysisMetric(label="输出要素", value=str(result.output_feature_count)),
-            AnalysisMetric(label="缓冲距离", value=f"{result.distance_meters:g} 米"),
-        ],
     )
