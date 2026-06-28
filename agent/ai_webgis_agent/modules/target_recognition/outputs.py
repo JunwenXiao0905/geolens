@@ -7,7 +7,7 @@ from typing import Any
 
 from shapely.geometry import shape
 
-from ai_webgis_agent.modules.analysis.service import GENERATED_DATA_DIR, GENERATED_DATA_URL_PREFIX
+from ai_webgis_agent.lib import paths
 from ai_webgis_agent.schemas import MapBounds
 
 
@@ -25,14 +25,14 @@ class ValidatedGeoJsonOutput:
 
 def _generated_source_url(file_path: Path) -> str:
     resolved = file_path.resolve()
-    generated_root = GENERATED_DATA_DIR.resolve()
+    generated_root = paths.generated_data_dir().resolve()
     try:
         relative = resolved.relative_to(generated_root)
     except ValueError as exc:
         raise TargetRecognitionOutputError("生成结果必须位于 data/ai-webgis-agent/generated 目录下") from exc
     if ".." in relative.parts:
         raise TargetRecognitionOutputError("生成结果路径不安全")
-    return f"{GENERATED_DATA_URL_PREFIX}/{relative.as_posix()}"
+    return f"{paths.GENERATED_DATA_URL_PREFIX}/{relative.as_posix()}"
 
 
 def _bounds_from_features(features: list[dict[str, Any]]) -> MapBounds:

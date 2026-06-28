@@ -41,9 +41,9 @@ from ai_webgis_agent.lib.guardrails import (
 from ai_webgis_agent.schemas import GeoJsonLayerStyle
 
 
-from ai_webgis_agent.lib.paths import backend_root
+from ai_webgis_agent.lib import paths
 
-DEFAULT_GENERATED_WORKSPACE = backend_root() / "data" / "ai-webgis-agent" / "generated" / "coder-workspaces"
+DEFAULT_GENERATED_WORKSPACE = paths.generated_data_dir() / "coder-workspaces"
 
 
 def parse_editblocks(content: str) -> list[tuple[str, str, str]]:

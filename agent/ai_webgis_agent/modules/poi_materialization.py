@@ -5,7 +5,7 @@ import json
 import math
 import re
 
-from ai_webgis_agent.modules.analysis.service import GENERATED_DATA_DIR, GENERATED_DATA_URL_PREFIX
+from ai_webgis_agent.lib import paths
 from ai_webgis_agent.implementations import JsonDatasetInventoryRepository
 from ai_webgis_agent.schemas import GeoJsonLayerStyle
 
@@ -135,13 +135,13 @@ def materialize_poi_search_result(result: dict) -> dict | None:
         "name": layer_name,
         "features": features,
     }
-    GENERATED_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    file_path = GENERATED_DATA_DIR / file_name
+    paths.generated_data_dir().mkdir(parents=True, exist_ok=True)
+    file_path = paths.generated_data_dir() / file_name
     file_path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     bounds = _bounds_for_points(wgs_points)
-    source_url = f"{GENERATED_DATA_URL_PREFIX}/{file_name}"
+    source_url = f"{paths.GENERATED_DATA_URL_PREFIX}/{file_name}"
 
-    inventory = JsonDatasetInventoryRepository(GENERATED_DATA_DIR.parents[2])
+    inventory = JsonDatasetInventoryRepository(paths.generated_data_dir().parents[2])
     inventory.register_generated_dataset(
         dataset_id=f"amap_poi_{digest}",
         layer_id=layer_id,

@@ -12,7 +12,7 @@ from ai_webgis_agent.core.observability import (
     recent_run_summaries,
     sanitize_diagnostics,
 )
-from ai_webgis_agent.modules.analysis.service import GENERATED_DATA_DIR, GENERATED_DATA_URL_PREFIX
+from ai_webgis_agent.lib import paths
 
 from .schema import DebugStatusResponse, GeneratedOutputReadiness, HealthResponse, ProviderReadiness
 
@@ -52,7 +52,7 @@ def _provider_readiness(settings: RuntimeSettings) -> dict[str, ProviderReadines
 
 
 def _generated_output_readiness() -> GeneratedOutputReadiness:
-    path = Path(GENERATED_DATA_DIR)
+    path = Path(paths.generated_data_dir())
     exists = path.exists()
     writable = os.access(path if exists else path.parent, os.W_OK)
     return GeneratedOutputReadiness(
@@ -60,5 +60,5 @@ def _generated_output_readiness() -> GeneratedOutputReadiness:
         exists=exists,
         writable=bool(writable),
         directory_name=path.name,
-        public_url_prefix=GENERATED_DATA_URL_PREFIX,
+        public_url_prefix=paths.GENERATED_DATA_URL_PREFIX,
     )

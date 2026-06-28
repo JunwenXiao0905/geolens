@@ -14,12 +14,8 @@ from ai_webgis_agent.implementations.dataset_access import validate_dataset_file
 from ai_webgis_agent.implementations import JsonDatasetInventoryRepository
 from ai_webgis_agent.schemas import GeoJsonLayerStyle
 
-from ai_webgis_agent.lib.paths import backend_root
+from ai_webgis_agent.lib import paths
 
-REPO_ROOT = backend_root()
-
-GENERATED_DATA_DIR = REPO_ROOT / "data" / "ai-webgis-agent" / "generated"
-GENERATED_DATA_URL_PREFIX = "/data/ai-webgis-agent/generated"
 WGS84_CRS = "EPSG:4326"
 BUFFER_CRS = "EPSG:3857"
 
@@ -154,45 +150,40 @@ async def generate_buffer_analysis_async(
     if not output_features:
         raise BufferAnalysisError("没有生成任何缓冲区要素")
 
-    GENERATED_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    paths.generated_data_dir().mkdir(parents=True, exist_ok=True)
     safe_run_id = "".join(char for char in run_id if char.isalnum() or char == "-")[:36] or "run"
     dataset_key = getattr(dataset, "id", getattr(dataset, "dataset_id", "dataset"))
     file_name = f"{safe_run_id}-{dataset_key}-buffer.geojson"
-    file_path = GENERATED_DATA_DIR / file_name
+    file_path = paths.generated_data_dir() / file_name
     result_collection = {
         "type": "FeatureCollection",
         "features": output_features,
     }
     file_path.write_text(json.dumps(result_collection, ensure_ascii=False), encoding="utf-8")
     bounds = _bounds_from_features(output_features)
-    source_url = f"{GENERATED_DATA_URL_PREFIX}/{file_name}"
+    source_url = f"{paths.GENERATED_DATA_URL_PREFIX}/{file_name}"
     input_dataset_id = getattr(dataset, "id", getattr(dataset, "dataset_id", dataset_key))
 
-    if (
-        GENERATED_DATA_DIR.name == "generated"
-        and GENERATED_DATA_DIR.parent.name == "ai-webgis-agent"
-        and GENERATED_DATA_DIR.parent.parent.name == "data"
-    ):
-        JsonDatasetInventoryRepository(GENERATED_DATA_DIR.parents[2]).register_generated_dataset(
-            dataset_id=f"generated_{safe_run_id}_{dataset_key}_buffer".replace("-", "_"),
-            layer_id=f"{dataset.layer_id}-buffer-{safe_run_id[:8]}",
-            name=f"{dataset.name} {distance_meters:g}米缓冲区",
-            source_url=source_url,
-            geometry_type="polygon",
-            feature_count=len(output_features),
-            bounds=bounds,
-            style=GeoJsonLayerStyle(
-                strokeColor="#DC2626",
-                fillColor="#F97316",
-                strokeWidth=2,
-                fillOpacity=0.32,
-            ),
-            aliases=(f"{dataset.name} 缓冲区", "buffer", "generated buffer"),
-            provenance={
-                "source": "buffer_analysis",
-                "source_dataset_id": str(input_dataset_id),
-            },
-        )
+    JsonDatasetInventoryRepository(paths.generated_data_dir().parents[2]).register_generated_dataset(
+        dataset_id=f"generated_{safe_run_id}_{dataset_key}_buffer".replace("-", "_"),
+        layer_id=f"{dataset.layer_id}-buffer-{safe_run_id[:8]}",
+        name=f"{dataset.name} {distance_meters:g}米缓冲区",
+        source_url=source_url,
+        geometry_type="polygon",
+        feature_count=len(output_features),
+        bounds=bounds,
+        style=GeoJsonLayerStyle(
+            strokeColor="#DC2626",
+            fillColor="#F97316",
+            strokeWidth=2,
+            fillOpacity=0.32,
+        ),
+        aliases=(f"{dataset.name} 缓冲区", "buffer", "generated buffer"),
+        provenance={
+            "source": "buffer_analysis",
+            "source_dataset_id": str(input_dataset_id),
+        },
+    )
 
     return BufferAnalysisResult(
         layer_id=f"{dataset.layer_id}-buffer-{safe_run_id[:8]}",
@@ -223,52 +214,3 @@ def _bounds_from_features(features: list[dict[str, Any]]) -> MapBounds:
     if west == float("inf"):
         raise BufferAnalysisError("输出 GeoJSON 没有可计算范围的几何")
     return MapBounds(west=west, south=south, east=east, north=north)
-    to_metric = Transformer.from_crs(WGS84_CRS, BUFFER_CRS, always_xy=True).transform
-    to_wgs84 = Transformer.from_crs(BUFFER_CRS, WGS84_CRS, always_xy=True).transform
-    output_features: list[dict[str, Any]] = []
-
-    for index, feature in enumerate(collection["features"]):
-        geometry = feature.get("geometry")
-        if not geometry:
-            continue
-        try:
-            metric_geometry = transform(to_metric, shape(geometry))
-            buffered_geometry = metric_geometry.buffer(distance_meters)
-            output_geometry = transform(to_wgs84, buffered_geometry)
-        except Exception as exc:
-            raise BufferAnalysisError(f"第 {index + 1} 个要素缓冲失败：{exc}") from exc
-
-        properties = dict(feature.get("properties") or {})
-        properties["buffer_distance_meters"] = distance_meters
-        output_features.append(
-            {
-                "type": "Feature",
-                "properties": properties,
-                "geometry": mapping(output_geometry),
-            }
-        )
-
-    if not output_features:
-        raise BufferAnalysisError("没有生成任何缓冲区要素")
-
-    GENERATED_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    safe_run_id = "".join(char for char in run_id if char.isalnum() or char == "-")[:36] or "run"
-    dataset_key = getattr(dataset, "id", getattr(dataset, "dataset_id", "dataset"))
-    file_name = f"{safe_run_id}-{dataset_key}-buffer.geojson"
-    file_path = GENERATED_DATA_DIR / file_name
-    result_collection = {
-        "type": "FeatureCollection",
-        "features": output_features,
-    }
-    file_path.write_text(json.dumps(result_collection, ensure_ascii=False), encoding="utf-8")
-
-    return BufferAnalysisResult(
-        layer_id=f"{dataset.layer_id}-buffer-{safe_run_id[:8]}",
-        layer_name=f"{dataset.name} {distance_meters:g}米缓冲区",
-        source_url=f"{GENERATED_DATA_URL_PREFIX}/{file_name}",
-        file_path=file_path,
-        bounds=_bounds_from_features(output_features),
-        input_feature_count=len(collection["features"]),
-        output_feature_count=len(output_features),
-        distance_meters=distance_meters,
-    )

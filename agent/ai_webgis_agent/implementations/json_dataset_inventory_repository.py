@@ -9,9 +9,10 @@ from typing import Any
 
 from ai_webgis_agent.repositories import DatasetMetadata, DatasetSourceType, GeometryType, UploadedDatasetMetadata
 from ai_webgis_agent.schemas import GeoJsonLayerStyle, MapBounds
+from ai_webgis_agent.lib.paths import DATA_URL_PREFIX
 
 
-PUBLIC_DATA_URL_PREFIX = "/data/ai-webgis-agent"
+PUBLIC_DATA_URL_PREFIX = DATA_URL_PREFIX
 
 
 class DatasetInventoryError(ValueError):

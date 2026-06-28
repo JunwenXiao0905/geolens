@@ -8,6 +8,7 @@ import os
 import subprocess
 from typing import Any, Callable
 
+from ai_webgis_agent.lib import paths
 from ai_webgis_agent.modules.target_recognition.catalog import get_trusted_imagery
 from ai_webgis_agent.modules.target_recognition import outputs as target_outputs
 from ai_webgis_agent.modules.target_recognition.outputs import (
@@ -200,14 +201,14 @@ def _enforce_sam_water_budget(roi: TargetRecognitionRoi) -> TargetRecognitionRun
 
 
 def _generated_target_path(request: TargetRecognitionRequest, suffix: str) -> Path:
-    output_dir = target_outputs.GENERATED_DATA_DIR / "target-recognition"
+    output_dir = paths.generated_data_dir() / "target-recognition"
     output_dir.mkdir(parents=True, exist_ok=True)
     return output_dir / f"{_safe_id(request.run_id)}-{request.imagery_id}-{suffix}"
 
 
 def _is_generated_output_path(path: Path) -> bool:
     try:
-        path.resolve().relative_to(target_outputs.GENERATED_DATA_DIR.resolve())
+        path.resolve().relative_to(paths.generated_data_dir().resolve())
     except ValueError:
         return False
     return True
@@ -551,7 +552,7 @@ def _geoai_runner(request: TargetRecognitionRequest) -> TargetRecognitionRunnerR
     if preflight_result and not preflight_result.success:
         return preflight_result
 
-    output_dir = target_outputs.GENERATED_DATA_DIR / "target-recognition"
+    output_dir = paths.generated_data_dir() / "target-recognition"
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / f"{_safe_id(request.run_id)}-{request.imagery_id}-buildings.geojson"
 

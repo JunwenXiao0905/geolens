@@ -7,7 +7,7 @@ from ai_webgis_agent.core import RuntimeSettings
 from ai_webgis_agent.implementations.dataset_access import DatasetCatalogError, DatasetMetadata, DatasetValidationError, get_dataset
 from ai_webgis_agent.modules.analysis.service import generate_buffer_analysis
 from ai_webgis_agent.main import app, uploads
-from ai_webgis_agent.modules.analysis.service import GENERATED_DATA_DIR
+from ai_webgis_agent.lib import paths
 from ai_webgis_agent.modules.target_recognition.catalog import get_trusted_imagery
 from ai_webgis_agent.schemas import ClarificationOption, ClarifyEvent, GeoJsonLayerStyle
 from ai_webgis_agent.lib.sse_format import event_to_sse
@@ -32,7 +32,7 @@ def test_health_reports_model_configuration():
 
 
 def test_generated_data_static_endpoint_serves_geojson():
-    output_path = GENERATED_DATA_DIR / "test-generated-static.geojson"
+    output_path = paths.generated_data_dir() / "test-generated-static.geojson"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
         '{"type":"FeatureCollection","features":[]}',
@@ -335,9 +335,7 @@ def test_fit_dataset_bounds_requires_catalog_bounds(tmp_path, monkeypatch):
 
 
 def test_buffer_analysis_writes_valid_geojson_result_file(tmp_path, monkeypatch):
-    from ai_webgis_agent.modules.analysis import service as analysis
-
-    monkeypatch.setattr(analysis, "GENERATED_DATA_DIR", tmp_path)
+    monkeypatch.setattr(paths, "generated_data_dir", lambda: tmp_path / "data" / "ai-webgis-agent" / "generated")
     dataset = get_dataset("haidian_school_poi")
 
     result = generate_buffer_analysis(dataset, distance_meters=500, run_id="test-run")

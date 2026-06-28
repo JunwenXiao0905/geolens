@@ -5,6 +5,7 @@ from typing import Any
 
 from ai_webgis_agent.implementations import JsonDatasetInventoryRepository
 from ai_webgis_agent.implementations.dataset_access import get_dataset
+from ai_webgis_agent.lib import paths
 from ai_webgis_agent.modules import poi_materialization
 from ai_webgis_agent.tools import data_tools
 
@@ -29,8 +30,7 @@ class EmptyUploadRepository:
 
 def _materialize_poi(tmp_path, monkeypatch) -> tuple[dict, JsonDatasetInventoryRepository]:
     generated_dir = tmp_path / "data" / "ai-webgis-agent" / "generated"
-    monkeypatch.setattr(poi_materialization, "GENERATED_DATA_DIR", generated_dir)
-    monkeypatch.setattr(poi_materialization, "GENERATED_DATA_URL_PREFIX", "/data/ai-webgis-agent/generated")
+    monkeypatch.setattr(paths, "generated_data_dir", lambda: generated_dir)
 
     materialized = poi_materialization.materialize_poi_search_result(
         {

@@ -11,6 +11,7 @@ import pytest
 from ai_webgis_agent.agents.coder import coder_node
 from ai_webgis_agent.agents.executor import build_map_action
 from ai_webgis_agent.agents.manager import build_executor_input
+from ai_webgis_agent.lib import paths
 from ai_webgis_agent.modules.target_recognition import outputs as target_outputs
 from ai_webgis_agent.modules.target_recognition import service as target_service
 from ai_webgis_agent.modules.target_recognition.catalog import (
@@ -33,8 +34,7 @@ def _bypass_summary_translation(monkeypatch):
 def _generated_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     generated_dir = tmp_path / "data" / "ai-webgis-agent" / "generated"
     generated_dir.mkdir(parents=True, exist_ok=True)
-    monkeypatch.setattr(target_outputs, "GENERATED_DATA_DIR", generated_dir)
-    monkeypatch.setattr(target_outputs, "GENERATED_DATA_URL_PREFIX", "/data/ai-webgis-agent/generated")
+    monkeypatch.setattr(paths, "generated_data_dir", lambda: generated_dir)
     return generated_dir
 
 

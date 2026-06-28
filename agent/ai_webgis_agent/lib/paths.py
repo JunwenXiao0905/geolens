@@ -28,6 +28,29 @@ def backend_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+# --- Data layout under <backend_root>/data/ai-webgis-agent/ ---
+# URL prefixes are layout constants (not env-tunable); the on-disk dirs derive
+# from backend_root() so they track AI_WEBGIS_BACKEND_ROOT / Docker automatically.
+DATA_URL_PREFIX = "/data/ai-webgis-agent"
+GENERATED_DATA_URL_PREFIX = f"{DATA_URL_PREFIX}/generated"
+UPLOADS_DATA_URL_PREFIX = f"{DATA_URL_PREFIX}/uploads"
+
+
+def data_root() -> Path:
+    """Static + generated + uploads data root: <backend_root>/data/ai-webgis-agent."""
+    return backend_root() / "data" / "ai-webgis-agent"
+
+
+def generated_data_dir() -> Path:
+    """Where generated GeoJSON (buffer/POI/target-recognition) is written."""
+    return data_root() / "generated"
+
+
+def uploads_data_dir() -> Path:
+    """Where user-uploaded GeoJSON is written."""
+    return data_root() / "uploads"
+
+
 def venv_python_exe(venv_dir: Path) -> Path:
     """Resolve a virtualenv's Python executable across platforms.
 

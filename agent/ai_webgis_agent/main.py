@@ -81,11 +81,11 @@ app.add_middleware(
 # GeoJSON + generated analysis outputs + uploads, all under one root. nginx/vite
 # reverse-proxy the whole /data/ai-webgis-agent/* prefix here (see web/nginx.conf,
 # web/vite.config.ts), so web/public no longer holds a duplicate copy.
-from .lib.paths import backend_root as _backend_root
+from .lib import paths
 
 app.mount(
     "/data/ai-webgis-agent",
-    StaticFiles(directory=str(_backend_root() / "data" / "ai-webgis-agent"), check_dir=False),
+    StaticFiles(directory=str(paths.data_root()), check_dir=False),
     name="map-data",
 )
 

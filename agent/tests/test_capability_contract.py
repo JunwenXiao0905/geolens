@@ -13,7 +13,7 @@ from ai_webgis_agent.core import RuntimeSettings
 from ai_webgis_agent.dependencies import inject_settings, inject_upload_repo
 from ai_webgis_agent.implementations import JsonUploadRepository, StaticDatasetRepository
 from ai_webgis_agent.main import app
-from ai_webgis_agent.modules.analysis import service as analysis_service
+from ai_webgis_agent.lib import paths
 from ai_webgis_agent.modules.amap.models import POIItem, POISearchResult
 from ai_webgis_agent.agents.manager.planner import PLANNER_SYSTEM_PROMPT
 
@@ -276,7 +276,7 @@ def test_executor_builds_frontend_geojson_layer_contract():
 
 def test_coder_materialized_poi_buffer_writes_generated_geojson(tmp_path, monkeypatch):
     generated_dir = tmp_path / "data" / "ai-webgis-agent" / "generated"
-    monkeypatch.setattr(analysis_service, "GENERATED_DATA_DIR", generated_dir)
+    monkeypatch.setattr(paths, "generated_data_dir", lambda: generated_dir)
 
     input_geojson = tmp_path / "amap-poi.geojson"
     input_geojson.write_text(
