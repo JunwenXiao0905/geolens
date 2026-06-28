@@ -11,7 +11,7 @@ machines with enough memory for the optional heavy vision models.
 ## Stack
 
 - **web/** — React + Vite + TypeScript + Zod + Tailwind v4 + Cesium (+ zustand, lucide-react, react-markdown)
-- **agent/** — Python + Pydantic + FastAPI + LangGraph (self-built LangGraph API on `/threads/*`)
+- **backend/** — Python + Pydantic + FastAPI + LangGraph (self-built LangGraph API on `/threads/*`)
 
 ## Architecture (two containers, one origin)
 
@@ -34,9 +34,9 @@ Two terminals:
 
 ```bash
 # 1) agent
-cd agent
+cd backend
 cp ../.env.example ../.env          # fill DEEPSEEK_API_KEY, GAODE, tokens
-uv run uvicorn ai_webgis_agent.main:app --host 0.0.0.0 --port 2024
+uv run uvicorn geolens.main:app --host 0.0.0.0 --port 2024
 
 # 2) web
 cd web
@@ -58,7 +58,7 @@ docker compose up --build           # http://localhost:8080
 See [`.env.example`](./.env.example). Highlights:
 
 - **agent**: `DEEPSEEK_API_KEY`, `GAODE` (高德), `AI_WEBGIS_FRONTEND_ORIGINS`,
-  `AI_WEBGIS_BACKEND_ROOT` (data-dir root; defaults to Docker `/app` or local `agent/`),
+  `AI_WEBGIS_BACKEND_ROOT` (data-dir root; defaults to Docker `/app` or local `backend/`),
   plus SAM/Moondream/GeoAI model config.
 - **web** (build-time `VITE_*`): `VITE_CESIUM_ION_TOKEN`, `VITE_TIANDITU_TOKEN`,
   `VITE_API_BASE_URL` (empty = same-origin).
@@ -71,26 +71,26 @@ run in isolated venvs via a subprocess boundary. They need a machine with enough
 (`AI_WEBGIS_MOONDREAM_LOCAL=0`, DeepSeek + Amap + moondream cloud).
 
 ```bash
-cd agent
+cd backend
 bash scripts/setup-model-venvs.sh           # builds .venvs/{geoai,sam,moondream}
-# SAM weights: download sam_vit_b_01ec64.pth into agent/data/models/sam/
+# SAM weights: download sam_vit_b_01ec64.pth into backend/data/models/sam/
 ```
 
-See [`agent/README.md`](./agent/README.md) for the backend runbook (local dev, proxy
+See [`backend/README.md`](./backend/README.md) for the backend runbook (local dev, proxy
 behavior, health check). The SSE protocol / thread-id / interrupt details currently
-live inline in `agent/ai_webgis_agent/modules/langgraph_api/router.py`.
+live inline in `backend/geolens/modules/langgraph_api/router.py`.
 
 ## Project layout
 
 ```
 geolens/
 ├── web/          # Vite SPA (src/components/ai-webgis-agent, src/lib/ai-webgis-agent)
-└── agent/        # FastAPI + LangGraph (ai_webgis_agent/)
+└── backend/        # FastAPI + LangGraph (geolens/)
 ```
 
 ## Notes
 
 - The MapAction contract is defined once in Zod (`web/src/lib/ai-webgis-agent/schemas.ts`),
-  mirroring the backend Pydantic schemas (`agent/ai_webgis_agent/schemas/action.py`); types
+  mirroring the backend Pydantic schemas (`backend/geolens/schemas/action.py`); types
   are derived via `z.infer`.
 - Cesium is wired through `vite-plugin-cesium` (serves `/cesium` assets, sets `CESIUM_BASE_URL`).

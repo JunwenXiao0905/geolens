@@ -9,35 +9,35 @@ dist/
 web/.vite/
 
 # ===== python =====
-agent/.venv/
-agent/.venv*/
+backend/.venv/
+backend/.venv*/
 **/__pycache__/
 *.pyc
 .venv/
 
 # ===== model weights & large data (never commit) =====
-agent/data/models/
+backend/data/models/
 *.pth
-agent/data/imagery/
+backend/data/imagery/
 *.tif
 
 # ===== runtime artifacts =====
 checkpoints.db*
 *.db-shm
 *.db-wal
-agent/logs/
-agent/tmp/
-agent/output/
+backend/logs/
+backend/tmp/
+backend/output/
 
 # ===== generated / uploaded geospatial data =====
-agent/data/ai-webgis-agent/generated/
-agent/data/ai-webgis-agent/uploads/
+backend/data/ai-webgis-agent/generated/
+backend/data/ai-webgis-agent/uploads/
 
 # ===== env (secrets) =====
 .env
 .env.local
 .env.*.local
-agent/.env
+backend/.env
 web/.env
 
 # ===== editor / OS =====

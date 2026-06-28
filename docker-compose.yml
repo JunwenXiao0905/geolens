@@ -10,7 +10,7 @@
 services:
   agent:
     build:
-      context: ./agent
+      context: ./backend
       dockerfile: Dockerfile
     container_name: geolens-agent
     restart: unless-stopped

@@ -6,7 +6,7 @@ GeoLens AI WebGIS Agent. Part of the `geolens` monorepo (`../web/` is the Vite S
 ## Run (local dev)
 
 ```bash
-cd agent
+cd backend
 cp ../.env.example ../.env          # fill DEEPSEEK_API_KEY + GAODE (+ optional model keys)
 uv run uvicorn geolens.main:app --host 0.0.0.0 --port 2024
 
@@ -27,7 +27,7 @@ optional heavy-model vars (`AI_WEBGIS_SAM_*`, `AI_WEBGIS_MOONDREAM_*`,
 See `../.env.example`.
 
 Backend root and data dirs resolve through
-`geolens/lib/paths.py: backend_root()` (Docker `/app`, local `agent/`).
+`geolens/lib/paths.py: backend_root()` (Docker `/app`, local `backend/`).
 
 ## Heavy vision models (optional, local-only)
 
@@ -45,7 +45,7 @@ moondream cloud — no torch needed. SAM/geoai require a machine with enough RAM
 ## Test
 
 ```bash
-cd agent
+cd backend
 uv run --extra test pytest -q
 ```
 
