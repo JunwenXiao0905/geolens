@@ -13,7 +13,6 @@ from fastapi.staticfiles import StaticFiles
 
 from .core import get_settings, close_db_pool, setup_logging, set_correlation_ids
 from .modules import upload_router, dataset_router, system_router, langgraph_router
-from .modules.amap.route_cache import get_route
 from .dependencies import get_upload_repository
 
 # Configure logging as early as possible (before app/handlers run).
@@ -89,15 +88,6 @@ app.mount(
     StaticFiles(directory=str(_backend_root() / "data" / "ai-webgis-agent"), check_dir=False),
     name="map-data",
 )
-
-
-@app.get("/routes/{route_id}")
-async def get_route_data(route_id: str):
-    """Get cached route data by route_id."""
-    data = get_route(route_id)
-    if not data:
-        return {"error": "Route not found or expired"}
-    return data
 
 
 # Include all business module routers
