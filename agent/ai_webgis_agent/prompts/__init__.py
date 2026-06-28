@@ -18,10 +18,6 @@ from .coder import (
     get_coder_buffer_analysis_prompt,
     get_coder_custom_analysis_prompt,
 )
-from .executor import (
-    EXECUTOR_SYSTEM_PROMPT,
-    build_executor_message,
-)
 from .reviewer import (
     REVIEWER_SYSTEM_PROMPT,
     get_reviewer_amap_prompt,
@@ -41,8 +37,6 @@ __all__ = [
     "CODER_SYSTEM_PROMPT",
     "get_coder_buffer_analysis_prompt",
     "get_coder_custom_analysis_prompt",
-    "EXECUTOR_SYSTEM_PROMPT",
-    "build_executor_message",
     "REVIEWER_SYSTEM_PROMPT",
     "get_reviewer_amap_prompt",
     "get_reviewer_coder_prompt",

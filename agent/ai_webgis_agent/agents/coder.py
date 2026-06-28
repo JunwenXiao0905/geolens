@@ -39,7 +39,6 @@ from ai_webgis_agent.runtime_guardrails import (
     trusted_write_roots,
 )
 from ai_webgis_agent.schemas import GeoJsonLayerStyle
-from ai_webgis_agent.tools.code_tools import CODE_TOOLS
 
 
 from ai_webgis_agent.lib.paths import backend_root
