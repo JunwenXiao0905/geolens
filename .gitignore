@@ -28,7 +28,6 @@ checkpoints.db*
 agent/logs/
 agent/tmp/
 agent/output/
-agent/var/
 
 # ===== generated / uploaded geospatial data =====
 agent/data/ai-webgis-agent/generated/

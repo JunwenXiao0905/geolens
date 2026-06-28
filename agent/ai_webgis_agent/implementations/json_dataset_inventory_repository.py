@@ -235,7 +235,11 @@ class JsonDatasetInventoryRepository:
                 style=dataset.style,
                 bounds=dataset.bounds,
                 feature_count=dataset.feature_count,
-                provenance={"original_filename": dataset.original_filename},
+                provenance={
+                    "original_filename": dataset.original_filename,
+                    "upload_id": dataset.upload_id,
+                    "uploaded_at": dataset.uploaded_at,
+                },
             )
             records[entry.id] = entry.to_public_dict()
         self._save_records(records)

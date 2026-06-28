@@ -28,6 +28,7 @@ class UploadedDatasetMetadata:
     bounds: MapBounds
     feature_count: int
     original_filename: str
+    uploaded_at: str = ""
 
 
 class UploadRepository(ABC):
