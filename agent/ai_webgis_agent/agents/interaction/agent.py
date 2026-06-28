@@ -13,8 +13,8 @@ from langgraph.types import interrupt
 from ai_webgis_agent.graph.state import MainState
 from ai_webgis_agent.model.llm import create_llm
 from ai_webgis_agent.prompts.capabilities import render_capabilities_for_prompt
-from ai_webgis_agent.prompts.interaction_understand import INTERACTION_UNDERSTAND_PROMPT
-from ai_webgis_agent.prompts.welcome import WELCOME_MESSAGE
+from .interaction_understand import INTERACTION_UNDERSTAND_PROMPT
+from .welcome import WELCOME_MESSAGE
 from ai_webgis_agent.lib.guardrails import default_guardrail_context, request_cancellation
 from ai_webgis_agent.tools.data_tools import get_all_datasets
 from ai_webgis_agent.utils.llm_json import parse_llm_json

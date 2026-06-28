@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 from langchain_core.messages import HumanMessage
 
-from ai_webgis_agent.agents import interaction as interaction_module
+from ai_webgis_agent.agents.interaction import agent as interaction_module
 
 
 class _FakeLLM:
