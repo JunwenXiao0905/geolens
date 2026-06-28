@@ -1,4 +1,4 @@
-from ai_webgis_agent.graph.state import merge_timeline
+from ai_webgis_agent.agents.graph.state import merge_timeline
 
 
 def test_timeline_replay_replaces_generated_map_actions_by_id():

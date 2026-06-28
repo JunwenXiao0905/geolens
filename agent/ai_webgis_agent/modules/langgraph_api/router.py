@@ -41,7 +41,7 @@ async def get_state(thread_id: str) -> ThreadStateResponse:
 
     直接从 LangGraph SqliteSaver 获取状态，保证与 stream_run 一致。
     """
-    from ai_webgis_agent.graph.build import get_graph
+    from ai_webgis_agent.agents.graph.build import get_graph
     from ai_webgis_agent.dependencies import ensure_checkpointer_ready
     from datetime import datetime
 
@@ -76,7 +76,7 @@ async def get_history(thread_id: str, request: HistoryRequest) -> list[dict[str,
     调用 graph.get_state_history() 获取 SqliteSaver 中持久化的历史状态。
     用于前端加载对话历史。
     """
-    from ai_webgis_agent.graph.build import get_graph
+    from ai_webgis_agent.agents.graph.build import get_graph
     from ai_webgis_agent.dependencies import ensure_checkpointer_ready
     from datetime import datetime
 

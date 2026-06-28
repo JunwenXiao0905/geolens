@@ -322,7 +322,7 @@ async def stream_generator(
     so async nodes (AmapAgent/CoderAgent/Executor) run directly. Handles both new
     inputs and resume from interrupts via Command(resume=value).
     """
-    from ai_webgis_agent.graph.build import get_graph
+    from ai_webgis_agent.agents.graph.build import get_graph
     from ai_webgis_agent.dependencies import ensure_checkpointer_ready
 
     set_correlation_ids(thread_id=thread_id)

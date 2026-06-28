@@ -6,7 +6,7 @@
 import logging
 
 from ai_webgis_agent.core import set_correlation_ids
-from ai_webgis_agent.graph.state import MainState
+from ai_webgis_agent.agents.graph.state import MainState
 from .prompt import (
     review_amap_result,
     review_coder_result,

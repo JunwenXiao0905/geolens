@@ -5,7 +5,7 @@ from langchain_core.messages import HumanMessage
 
 from ai_webgis_agent.agents.manager import agent as manager_module
 from ai_webgis_agent.agents.manager import MAX_REVISIONS, manager_node
-from ai_webgis_agent.graph.build import build_simple_graph
+from ai_webgis_agent.agents.graph.build import build_simple_graph
 
 
 class FakeDatasetTool:

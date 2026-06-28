@@ -10,7 +10,7 @@ from typing import Literal, TypedDict
 from langchain_core.messages import HumanMessage
 from langgraph.types import interrupt
 
-from ai_webgis_agent.graph.state import MainState
+from ai_webgis_agent.agents.graph.state import MainState
 from ai_webgis_agent.model.llm import create_llm
 from ai_webgis_agent.prompts.capabilities import render_capabilities_for_prompt
 from .interaction_understand import INTERACTION_UNDERSTAND_PROMPT

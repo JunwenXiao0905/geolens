@@ -35,7 +35,7 @@ from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 
 import logging
 
-from ai_webgis_agent.graph.state import MainState
+from ai_webgis_agent.agents.graph.state import MainState
 from ai_webgis_agent.agents import (
     interaction_node,
     interaction_router,
@@ -57,7 +57,7 @@ from ai_webgis_agent.lib.guardrails import (
     run_with_timeout,
 )
 
-logger = logging.getLogger("ai_webgis_agent.graph")
+logger = logging.getLogger("ai_webgis_agent.agents.graph")
 
 
 def build_graph(checkpointer: AsyncSqliteSaver):

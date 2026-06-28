@@ -291,7 +291,7 @@ def test_stream_error_event_redacts_exception_details(monkeypatch):
     async def fake_ready():
         return None
 
-    monkeypatch.setattr("ai_webgis_agent.graph.build.get_graph", lambda: FakeGraph())
+    monkeypatch.setattr("ai_webgis_agent.agents.graph.build.get_graph", lambda: FakeGraph())
     monkeypatch.setattr("ai_webgis_agent.dependencies.ensure_checkpointer_ready", fake_ready)
 
     request = RunRequest(input={"message": "run"})
@@ -348,7 +348,7 @@ def test_stream_keeps_interrupt_checkpoint_resumable_when_recording_summary(monk
     async def fake_ready():
         return None
 
-    monkeypatch.setattr("ai_webgis_agent.graph.build.get_graph", lambda: graph)
+    monkeypatch.setattr("ai_webgis_agent.agents.graph.build.get_graph", lambda: graph)
     monkeypatch.setattr("ai_webgis_agent.dependencies.ensure_checkpointer_ready", fake_ready)
 
     thread_id = "thread-request-state-resume"
