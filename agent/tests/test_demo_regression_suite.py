@@ -5,7 +5,7 @@ from langchain_core.messages import HumanMessage
 from ai_webgis_agent.agents.interaction import agent as interaction_module
 from ai_webgis_agent.agents.manager import agent as manager_module
 from ai_webgis_agent.agents.manager import build_executor_input, manager_node
-from ai_webgis_agent.modules.langgraph_api.router import _build_dataset_selection_update
+from ai_webgis_agent.modules.langgraph_api.service import _build_dataset_selection_update
 from ai_webgis_agent.repositories import DatasetMetadata
 from ai_webgis_agent.schemas import GeoJsonLayerStyle, MapBounds
 

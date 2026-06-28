@@ -1,12 +1,12 @@
 import pytest
 
 from ai_webgis_agent.implementations.dataset_access import get_dataset
-from ai_webgis_agent.modules.langgraph_api.router import (
+from ai_webgis_agent.modules.langgraph_api.service import (
     _build_dataset_selection_update,
     _build_interaction_decision_run_input,
     _resolve_interaction_card_decision,
-    delete_thread,
 )
+from ai_webgis_agent.modules.langgraph_api.router import delete_thread
 from ai_webgis_agent.repositories import DatasetMetadata
 from ai_webgis_agent.schemas import GeoJsonLayerStyle, MapBounds
 
