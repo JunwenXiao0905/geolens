@@ -9,9 +9,9 @@ import subprocess
 from typing import Any, Callable
 
 from ai_webgis_agent.lib import paths
-from ai_webgis_agent.modules.target_recognition.catalog import get_trusted_imagery
-from ai_webgis_agent.modules.target_recognition import outputs as target_outputs
-from ai_webgis_agent.modules.target_recognition.outputs import (
+from ai_webgis_agent.capabilities.target_recognition.catalog import get_trusted_imagery
+from ai_webgis_agent.capabilities.target_recognition import outputs as target_outputs
+from ai_webgis_agent.capabilities.target_recognition.outputs import (
     TargetRecognitionOutputError,
     validate_generated_geojson_output,
 )

@@ -6,7 +6,7 @@ from typing import Any
 from ai_webgis_agent.implementations import JsonDatasetInventoryRepository
 from ai_webgis_agent.implementations.dataset_access import get_dataset
 from ai_webgis_agent.lib import paths
-from ai_webgis_agent.modules import poi_materialization
+from ai_webgis_agent.agents.manager import materialization as poi_materialization
 from ai_webgis_agent.tools import data_tools
 
 

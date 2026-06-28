@@ -12,9 +12,9 @@ from ai_webgis_agent.agents.coder import coder_node
 from ai_webgis_agent.agents.executor import build_map_action
 from ai_webgis_agent.agents.manager import build_executor_input
 from ai_webgis_agent.lib import paths
-from ai_webgis_agent.modules.target_recognition import outputs as target_outputs
-from ai_webgis_agent.modules.target_recognition import service as target_service
-from ai_webgis_agent.modules.target_recognition.catalog import (
+from ai_webgis_agent.capabilities.target_recognition import outputs as target_outputs
+from ai_webgis_agent.capabilities.target_recognition import service as target_service
+from ai_webgis_agent.capabilities.target_recognition.catalog import (
     TRUSTED_IMAGERY_CATALOG,
     get_trusted_imagery,
 )

@@ -24,8 +24,8 @@ from ai_webgis_agent.core.observability import (
     tool_call_id_for_task,
 )
 from ai_webgis_agent.graph.state import MainState, RouteSchema
-from ai_webgis_agent.modules.poi_materialization import materialize_poi_search_result
-from ai_webgis_agent.modules.target_recognition import (
+from .materialization import materialize_poi_search_result
+from ai_webgis_agent.capabilities.target_recognition import (
     TargetRecognitionStateError,
     is_target_recognition_task,
     resolve_frontend_target_context,

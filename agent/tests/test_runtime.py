@@ -8,7 +8,7 @@ from ai_webgis_agent.implementations.dataset_access import DatasetCatalogError, 
 from ai_webgis_agent.agents.coder.analysis import generate_buffer_analysis
 from ai_webgis_agent.main import app, uploads
 from ai_webgis_agent.lib import paths
-from ai_webgis_agent.modules.target_recognition.catalog import get_trusted_imagery
+from ai_webgis_agent.capabilities.target_recognition.catalog import get_trusted_imagery
 from ai_webgis_agent.schemas import ClarificationOption, ClarifyEvent, GeoJsonLayerStyle
 from ai_webgis_agent.lib.sse_format import event_to_sse
 from ai_webgis_agent.lib.selection import ToolSelection, get_selected_dataset, parse_buffer_distance, select_tool

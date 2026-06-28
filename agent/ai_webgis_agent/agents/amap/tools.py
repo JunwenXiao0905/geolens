@@ -3,8 +3,8 @@
 from langchain_core.tools import tool
 
 from ai_webgis_agent.core import RuntimeSettings, get_settings
-from ai_webgis_agent.modules.amap.service import AmapService
-from ai_webgis_agent.modules.amap.models import (
+from .service import AmapService
+from .models import (
     POIItem,
     POISearchResult,
     GeocodeResult,

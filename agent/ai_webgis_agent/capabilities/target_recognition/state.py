@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Any
 
-from ai_webgis_agent.modules.target_recognition.catalog import (
+from ai_webgis_agent.capabilities.target_recognition.catalog import (
     TrustedImageryCatalogEntry,
     TrustedImageryCatalogError,
     get_trusted_imagery,

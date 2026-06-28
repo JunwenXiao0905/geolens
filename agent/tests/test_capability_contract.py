@@ -14,7 +14,7 @@ from ai_webgis_agent.dependencies import inject_settings, inject_upload_repo
 from ai_webgis_agent.implementations import JsonUploadRepository, StaticDatasetRepository
 from ai_webgis_agent.main import app
 from ai_webgis_agent.lib import paths
-from ai_webgis_agent.modules.amap.models import POIItem, POISearchResult
+from ai_webgis_agent.agents.amap.models import POIItem, POISearchResult
 from ai_webgis_agent.agents.manager.planner import PLANNER_SYSTEM_PROMPT
 
 
