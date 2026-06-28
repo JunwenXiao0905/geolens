@@ -11,8 +11,8 @@ from langgraph.prebuilt import create_react_agent
 from langchain_core.messages import HumanMessage, ToolMessage
 
 from ai_webgis_agent.model.llm import create_llm
-from ai_webgis_agent.tools.amap_tools import AMAP_TOOLS
-from ai_webgis_agent.prompts.amap import AMAP_SYSTEM_PROMPT
+from .tools import AMAP_TOOLS
+from .prompt import AMAP_SYSTEM_PROMPT
 
 
 def create_amap_agent():

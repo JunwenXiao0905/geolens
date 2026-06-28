@@ -1,11 +1,5 @@
 """LangChain tools for different agents."""
 
-from .amap_tools import (
-    geocode,
-    poi_search,
-    route_planning,
-    AMAP_TOOLS,
-)
 from .data_tools import (
     search_datasets,
     get_dataset,
@@ -33,14 +27,9 @@ from ai_webgis_agent.modules.workflow.tools import (
 )
 
 # All tools combined
-ALL_TOOLS = AMAP_TOOLS + DATA_TOOLS + CODE_TOOLS
+ALL_TOOLS = DATA_TOOLS + CODE_TOOLS
 
 __all__ = [
-    # Amap tools
-    "geocode",
-    "poi_search",
-    "route_planning",
-    "AMAP_TOOLS",
     # Data tools
     "search_datasets",
     "get_dataset",

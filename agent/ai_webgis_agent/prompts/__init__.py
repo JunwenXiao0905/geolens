@@ -7,12 +7,6 @@ from .manager import (
     MANAGER_SYSTEM_PROMPT,
     build_manager_input_from_plan,
 )
-from .amap import (
-    AMAP_SYSTEM_PROMPT,
-    get_amap_geocode_instruction,
-    get_amap_poi_search_instruction,
-    get_amap_route_instruction,
-)
 from .coder import (
     CODER_SYSTEM_PROMPT,
     get_coder_buffer_analysis_prompt,
@@ -30,10 +24,6 @@ __all__ = [
     "PLANNER_SYSTEM_PROMPT",
     "MANAGER_SYSTEM_PROMPT",
     "build_manager_input_from_plan",
-    "AMAP_SYSTEM_PROMPT",
-    "get_amap_geocode_instruction",
-    "get_amap_poi_search_instruction",
-    "get_amap_route_instruction",
     "CODER_SYSTEM_PROMPT",
     "get_coder_buffer_analysis_prompt",
     "get_coder_custom_analysis_prompt",
