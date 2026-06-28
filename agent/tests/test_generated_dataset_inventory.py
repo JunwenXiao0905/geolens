@@ -3,11 +3,11 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from ai_webgis_agent.implementations import JsonDatasetInventoryRepository
-from ai_webgis_agent.implementations.dataset_access import get_dataset
-from ai_webgis_agent.lib import paths
-from ai_webgis_agent.agents.manager import materialization as poi_materialization
-from ai_webgis_agent.tools import data_tools
+from geolens.implementations import JsonDatasetInventoryRepository
+from geolens.implementations.dataset_access import get_dataset
+from geolens.lib import paths
+from geolens.agents.manager import materialization as poi_materialization
+from geolens.tools import data_tools
 
 
 class EmptyDatasetRepository:

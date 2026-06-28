@@ -1,14 +1,14 @@
 import pytest
 
-from ai_webgis_agent.implementations.dataset_access import get_dataset
-from ai_webgis_agent.modules.langgraph_api.service import (
+from geolens.implementations.dataset_access import get_dataset
+from geolens.modules.langgraph_api.service import (
     _build_dataset_selection_update,
     _build_interaction_decision_run_input,
     _resolve_interaction_card_decision,
 )
-from ai_webgis_agent.modules.langgraph_api.router import delete_thread
-from ai_webgis_agent.repositories import DatasetMetadata
-from ai_webgis_agent.schemas import GeoJsonLayerStyle, MapBounds
+from geolens.modules.langgraph_api.router import delete_thread
+from geolens.repositories import DatasetMetadata
+from geolens.schemas import GeoJsonLayerStyle, MapBounds
 
 
 class FakeInventoryEntry:
@@ -303,7 +303,7 @@ async def test_delete_thread_removes_checkpointer_state(monkeypatch):
         return checkpointer
 
     monkeypatch.setattr(
-        "ai_webgis_agent.dependencies.ensure_checkpointer_ready",
+        "geolens.dependencies.ensure_checkpointer_ready",
         fake_ensure_checkpointer_ready,
     )
 

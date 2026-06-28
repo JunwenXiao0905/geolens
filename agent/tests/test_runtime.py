@@ -3,18 +3,18 @@ from unittest.mock import patch
 from pathlib import Path
 from fastapi.testclient import TestClient
 
-from ai_webgis_agent.core import RuntimeSettings
-from ai_webgis_agent.implementations.dataset_access import DatasetCatalogError, DatasetMetadata, DatasetValidationError, get_dataset
-from ai_webgis_agent.agents.coder.analysis import generate_buffer_analysis
-from ai_webgis_agent.main import app, uploads
-from ai_webgis_agent.lib import paths
-from ai_webgis_agent.capabilities.target_recognition.catalog import get_trusted_imagery
-from ai_webgis_agent.schemas import ClarificationOption, ClarifyEvent, GeoJsonLayerStyle
-from ai_webgis_agent.lib.sse_format import event_to_sse
-from ai_webgis_agent.lib.selection import ToolSelection, get_selected_dataset, parse_buffer_distance, select_tool
-from ai_webgis_agent.capabilities.map_actions import create_fit_dataset_bounds_action, create_load_dataset_action
-from ai_webgis_agent.implementations import InMemoryUploadRepository
-from ai_webgis_agent.dependencies import get_dataset_repository
+from geolens.core import RuntimeSettings
+from geolens.implementations.dataset_access import DatasetCatalogError, DatasetMetadata, DatasetValidationError, get_dataset
+from geolens.agents.coder.analysis import generate_buffer_analysis
+from geolens.main import app, uploads
+from geolens.lib import paths
+from geolens.capabilities.target_recognition.catalog import get_trusted_imagery
+from geolens.schemas import ClarificationOption, ClarifyEvent, GeoJsonLayerStyle
+from geolens.lib.sse_format import event_to_sse
+from geolens.lib.selection import ToolSelection, get_selected_dataset, parse_buffer_distance, select_tool
+from geolens.capabilities.map_actions import create_fit_dataset_bounds_action, create_load_dataset_action
+from geolens.implementations import InMemoryUploadRepository
+from geolens.dependencies import get_dataset_repository
 
 
 client = TestClient(app)
@@ -259,7 +259,7 @@ def test_selected_dataset_validation_rejects_unknown_id():
 
 
 def test_missing_dataset_file_rejects_map_action(tmp_path, monkeypatch):
-    from ai_webgis_agent.implementations import dataset_access as datasets
+    from geolens.implementations import dataset_access as datasets
 
     missing_dataset = DatasetMetadata(
         id="missing_dataset",
@@ -283,7 +283,7 @@ def test_missing_dataset_file_rejects_map_action(tmp_path, monkeypatch):
 
 
 def test_empty_dataset_file_rejects_map_action(tmp_path, monkeypatch):
-    from ai_webgis_agent.implementations import dataset_access as datasets
+    from geolens.implementations import dataset_access as datasets
 
     empty_file = tmp_path / "empty.geojson"
     empty_file.write_text("")
@@ -309,7 +309,7 @@ def test_empty_dataset_file_rejects_map_action(tmp_path, monkeypatch):
 
 
 def test_fit_dataset_bounds_requires_catalog_bounds(tmp_path, monkeypatch):
-    from ai_webgis_agent.implementations import dataset_access as datasets
+    from geolens.implementations import dataset_access as datasets
 
     valid_file = tmp_path / "points.geojson"
     valid_file.write_text('{"type":"FeatureCollection","features":[]}')

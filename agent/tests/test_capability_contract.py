@@ -4,18 +4,18 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from ai_webgis_agent.agents.manager import agent as manager_module
-from ai_webgis_agent.agents.coder import coder_node
-from ai_webgis_agent.agents.coder import execute_python_script
-from ai_webgis_agent.agents.executor import build_map_action
-from ai_webgis_agent.agents.manager import build_executor_input, manager_node
-from ai_webgis_agent.core import RuntimeSettings
-from ai_webgis_agent.dependencies import inject_settings, inject_upload_repo
-from ai_webgis_agent.implementations import JsonUploadRepository, StaticDatasetRepository
-from ai_webgis_agent.main import app
-from ai_webgis_agent.lib import paths
-from ai_webgis_agent.agents.amap.models import POIItem, POISearchResult
-from ai_webgis_agent.agents.manager.planner import PLANNER_SYSTEM_PROMPT
+from geolens.agents.manager import agent as manager_module
+from geolens.agents.coder import coder_node
+from geolens.agents.coder import execute_python_script
+from geolens.agents.executor import build_map_action
+from geolens.agents.manager import build_executor_input, manager_node
+from geolens.core import RuntimeSettings
+from geolens.dependencies import inject_settings, inject_upload_repo
+from geolens.implementations import JsonUploadRepository, StaticDatasetRepository
+from geolens.main import app
+from geolens.lib import paths
+from geolens.agents.amap.models import POIItem, POISearchResult
+from geolens.agents.manager.planner import PLANNER_SYSTEM_PROMPT
 
 
 def test_amap_poi_result_maps_to_single_batch_action_without_duplicate_marks():

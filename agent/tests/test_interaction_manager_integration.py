@@ -2,12 +2,12 @@ from types import SimpleNamespace
 
 from langchain_core.messages import HumanMessage
 
-from ai_webgis_agent.agents.interaction import agent as interaction_module
-from ai_webgis_agent.agents.manager import agent as manager_module
-from ai_webgis_agent.agents.manager import manager_node
-from ai_webgis_agent.modules.langgraph_api.service import _build_dataset_selection_update
-from ai_webgis_agent.repositories import DatasetMetadata
-from ai_webgis_agent.schemas import GeoJsonLayerStyle, MapBounds
+from geolens.agents.interaction import agent as interaction_module
+from geolens.agents.manager import agent as manager_module
+from geolens.agents.manager import manager_node
+from geolens.modules.langgraph_api.service import _build_dataset_selection_update
+from geolens.repositories import DatasetMetadata
+from geolens.schemas import GeoJsonLayerStyle, MapBounds
 
 
 class FakeDatasetTool:

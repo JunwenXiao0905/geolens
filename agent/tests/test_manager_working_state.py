@@ -3,9 +3,9 @@ from types import SimpleNamespace
 import pytest
 from langchain_core.messages import HumanMessage
 
-from ai_webgis_agent.agents.manager import agent as manager_module
-from ai_webgis_agent.agents.manager import MAX_REVISIONS, manager_node
-from ai_webgis_agent.agents.graph.build import build_simple_graph
+from geolens.agents.manager import agent as manager_module
+from geolens.agents.manager import MAX_REVISIONS, manager_node
+from geolens.agents.graph.build import build_simple_graph
 
 
 class FakeDatasetTool:
@@ -483,7 +483,7 @@ def test_manager_revision_replanning_isolates_stale_execution_state(monkeypatch)
 
 
 def test_manager_collects_result_and_advances_working_state(monkeypatch):
-    monkeypatch.setattr("ai_webgis_agent.agents.manager.agent.materialize_poi_search_result", lambda _result: None)
+    monkeypatch.setattr("geolens.agents.manager.agent.materialize_poi_search_result", lambda _result: None)
 
     update = manager_node(
         {
@@ -512,7 +512,7 @@ def test_manager_collects_result_and_advances_working_state(monkeypatch):
 
 def test_manager_revises_remaining_queue_from_worker_result(monkeypatch):
     monkeypatch.setattr(
-        "ai_webgis_agent.agents.manager.agent.materialize_poi_search_result",
+        "geolens.agents.manager.agent.materialize_poi_search_result",
         lambda _result: {
             "dataset_id": "amap_poi_abc",
             "layer_id": "amap-poi-abc",

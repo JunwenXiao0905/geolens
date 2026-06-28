@@ -26,7 +26,7 @@ import psycopg
 from shapely.geometry import shape
 
 # Repository root detection
-if Path("/app/ai_webgis_agent").exists():
+if Path("/app/geolens").exists():
     REPO_ROOT = Path("/app")
 else:
     REPO_ROOT = Path(__file__).resolve().parents[2]

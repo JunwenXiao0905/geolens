@@ -233,13 +233,13 @@ the graph node.
 Suggested modules:
 
 ```text
-ai_webgis_agent/modules/imagery/
+geolens/modules/imagery/
   models.py
   coverage.py
   roi.py
   preview.py
 
-ai_webgis_agent/modules/target_recognition/
+geolens/modules/target_recognition/
   models.py
   service.py
   building.py

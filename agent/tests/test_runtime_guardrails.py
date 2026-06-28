@@ -2,11 +2,11 @@ import asyncio
 
 import pytest
 
-from ai_webgis_agent.agents.coder import apply_edit
-from ai_webgis_agent.agents.executor import executor_node
-from ai_webgis_agent.agents.manager import manager_node
-from ai_webgis_agent.core import RuntimeSettings
-from ai_webgis_agent.lib.guardrails import (
+from geolens.agents.coder import apply_edit
+from geolens.agents.executor import executor_node
+from geolens.agents.manager import manager_node
+from geolens.core import RuntimeSettings
+from geolens.lib.guardrails import (
     GuardrailFailure,
     GuardrailFailureKind,
     default_guardrail_context,

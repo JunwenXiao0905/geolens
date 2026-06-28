@@ -12,7 +12,7 @@
 """
 import pytest
 
-from ai_webgis_agent.agents.manager.agent import (
+from geolens.agents.manager.agent import (
     _target_model_and_output_from_text,
     _target_plan_from_task,
     _target_task_type_from_text,

@@ -22,7 +22,7 @@ WORKDIR /app
 COPY --from=builder /app/.venv /app/.venv
 
 # 复制应用代码
-COPY ai_webgis_agent ./ai_webgis_agent
+COPY geolens ./geolens
 
 # 静态 demo GeoJSON（StaticDatasetRepository 经 backend_root() 读取）
 COPY data/ai-webgis-agent/*.geojson ./data/ai-webgis-agent/
@@ -56,4 +56,4 @@ ENV PYTHONUNBUFFERED=1
 EXPOSE 8000
 
 # 启动
-CMD ["uvicorn", "ai_webgis_agent.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "geolens.main:app", "--host", "0.0.0.0", "--port", "8000"]

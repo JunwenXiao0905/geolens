@@ -4,24 +4,24 @@ from types import SimpleNamespace
 
 from fastapi.testclient import TestClient
 
-from ai_webgis_agent.agents.coder import agent as coder_module
-from ai_webgis_agent.agents import executor as executor_module
-from ai_webgis_agent.agents.executor import executor_node
-from ai_webgis_agent.agents.manager import manager_node
-from ai_webgis_agent.modules.langgraph_api.service import stream_generator
-from ai_webgis_agent.modules.langgraph_api.schemas import ResumeCommand, RunRequest
-from ai_webgis_agent.lib.guardrails import (
+from geolens.agents.coder import agent as coder_module
+from geolens.agents import executor as executor_module
+from geolens.agents.executor import executor_node
+from geolens.agents.manager import manager_node
+from geolens.modules.langgraph_api.service import stream_generator
+from geolens.modules.langgraph_api.schemas import ResumeCommand, RunRequest
+from geolens.lib.guardrails import (
     GuardrailFailure,
     GuardrailFailureKind,
     guardrail_failure_update,
 )
-from ai_webgis_agent.core.observability import (
+from geolens.core.observability import (
     build_run_summary,
     record_recent_run_summary,
     sanitize_diagnostics,
 )
-from ai_webgis_agent.core.logging import ColorFormatter
-from ai_webgis_agent.main import app
+from geolens.core.logging import ColorFormatter
+from geolens.main import app
 
 
 client = TestClient(app)
@@ -170,7 +170,7 @@ def test_logging_formatter_keeps_parameterized_urls_format_safe():
 def test_logging_formatter_redacts_parameterized_paths():
     formatter = ColorFormatter("%(message)s", use_color=False)
     record = logging.LogRecord(
-        "ai_webgis_agent",
+        "geolens",
         logging.INFO,
         __file__,
         1,
@@ -291,8 +291,8 @@ def test_stream_error_event_redacts_exception_details(monkeypatch):
     async def fake_ready():
         return None
 
-    monkeypatch.setattr("ai_webgis_agent.agents.graph.build.get_graph", lambda: FakeGraph())
-    monkeypatch.setattr("ai_webgis_agent.dependencies.ensure_checkpointer_ready", fake_ready)
+    monkeypatch.setattr("geolens.agents.graph.build.get_graph", lambda: FakeGraph())
+    monkeypatch.setattr("geolens.dependencies.ensure_checkpointer_ready", fake_ready)
 
     request = RunRequest(input={"message": "run"})
 
@@ -348,8 +348,8 @@ def test_stream_keeps_interrupt_checkpoint_resumable_when_recording_summary(monk
     async def fake_ready():
         return None
 
-    monkeypatch.setattr("ai_webgis_agent.agents.graph.build.get_graph", lambda: graph)
-    monkeypatch.setattr("ai_webgis_agent.dependencies.ensure_checkpointer_ready", fake_ready)
+    monkeypatch.setattr("geolens.agents.graph.build.get_graph", lambda: graph)
+    monkeypatch.setattr("geolens.dependencies.ensure_checkpointer_ready", fake_ready)
 
     thread_id = "thread-request-state-resume"
     first_request = RunRequest(

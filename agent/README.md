@@ -8,7 +8,7 @@ GeoLens AI WebGIS Agent. Part of the `geolens` monorepo (`../web/` is the Vite S
 ```bash
 cd agent
 cp ../.env.example ../.env          # fill DEEPSEEK_API_KEY + GAODE (+ optional model keys)
-uv run uvicorn ai_webgis_agent.main:app --host 0.0.0.0 --port 2024
+uv run uvicorn geolens.main:app --host 0.0.0.0 --port 2024
 
 # health
 curl http://127.0.0.1:2024/system/health
@@ -27,7 +27,7 @@ optional heavy-model vars (`AI_WEBGIS_SAM_*`, `AI_WEBGIS_MOONDREAM_*`,
 See `../.env.example`.
 
 Backend root and data dirs resolve through
-`ai_webgis_agent/lib/paths.py: backend_root()` (Docker `/app`, local `agent/`).
+`geolens/lib/paths.py: backend_root()` (Docker `/app`, local `agent/`).
 
 ## Heavy vision models (optional, local-only)
 
