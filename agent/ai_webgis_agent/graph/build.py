@@ -49,7 +49,7 @@ from ai_webgis_agent.agents import (
 from ai_webgis_agent.agents.amap import run_amap_agent
 from ai_webgis_agent.core import get_settings, set_correlation_ids
 from ai_webgis_agent.core.observability import annotate_tool_events, correlation_meta
-from ai_webgis_agent.runtime_guardrails import (
+from ai_webgis_agent.lib.guardrails import (
     GuardrailFailure,
     ensure_guardrail_context,
     guardrail_failure_update,

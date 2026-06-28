@@ -17,7 +17,7 @@ import json
 from ai_webgis_agent.core import set_correlation_ids
 from ai_webgis_agent.core.observability import correlation_meta
 from ai_webgis_agent.graph.state import MainState
-from ai_webgis_agent.runtime_guardrails import (
+from ai_webgis_agent.lib.guardrails import (
     GuardrailFailure,
     ensure_guardrail_context,
     ensure_not_cancelled,

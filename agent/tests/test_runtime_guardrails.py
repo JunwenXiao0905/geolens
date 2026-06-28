@@ -6,7 +6,7 @@ from ai_webgis_agent.agents.coder import apply_edit
 from ai_webgis_agent.agents.executor import executor_node
 from ai_webgis_agent.agents.manager import manager_node
 from ai_webgis_agent.core import RuntimeSettings
-from ai_webgis_agent.runtime_guardrails import (
+from ai_webgis_agent.lib.guardrails import (
     GuardrailFailure,
     GuardrailFailureKind,
     default_guardrail_context,

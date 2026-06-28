@@ -10,7 +10,7 @@ from ai_webgis_agent.agents.executor import executor_node
 from ai_webgis_agent.agents.manager import manager_node
 from ai_webgis_agent.modules.langgraph_api.router import stream_generator
 from ai_webgis_agent.modules.langgraph_api.schemas import ResumeCommand, RunRequest
-from ai_webgis_agent.runtime_guardrails import (
+from ai_webgis_agent.lib.guardrails import (
     GuardrailFailure,
     GuardrailFailureKind,
     guardrail_failure_update,

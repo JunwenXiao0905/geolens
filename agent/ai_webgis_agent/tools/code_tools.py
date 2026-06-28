@@ -6,7 +6,7 @@ from pathlib import Path
 
 from langchain_core.tools import tool
 
-from ai_webgis_agent.runtime_guardrails import (
+from ai_webgis_agent.lib.guardrails import (
     ensure_command_allowed,
     ensure_path_allowed,
     resolve_guarded_path,

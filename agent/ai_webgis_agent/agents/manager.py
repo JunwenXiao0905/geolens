@@ -34,7 +34,7 @@ from ai_webgis_agent.model.llm import create_llm
 from ai_webgis_agent.prompts.manager import MANAGER_SYSTEM_PROMPT
 from ai_webgis_agent.prompts.capabilities import TARGET_TASK_TYPES
 from ai_webgis_agent.prompts.planner import PLANNER_SYSTEM_PROMPT
-from ai_webgis_agent.runtime_guardrails import (
+from ai_webgis_agent.lib.guardrails import (
     GuardrailFailure,
     GuardrailFailureKind,
     ensure_guardrail_context,
