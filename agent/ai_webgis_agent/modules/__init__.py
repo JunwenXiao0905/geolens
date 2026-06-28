@@ -1,7 +1,6 @@
 """FastAPI business modules."""
 
 __all__ = [
-    "session_router",
     "upload_router",
     "dataset_router",
     "system_router",
@@ -10,10 +9,6 @@ __all__ = [
 
 
 def __getattr__(name: str):
-    if name == "session_router":
-        from .session.router import router
-
-        return router
     if name == "upload_router":
         from .upload.router import router
 

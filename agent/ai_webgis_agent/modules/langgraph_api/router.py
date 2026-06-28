@@ -1,6 +1,6 @@
 """LangGraph API router - Threads + Runs endpoints.
 
-统一使用 SqliteSaver 作为状态持久化，不使用 SessionRepository。
+统一使用 SqliteSaver 作为状态持久化。
 支持 interrupt/resume：通过 Command(resume=value) 继续中断的图执行。
 """
 
@@ -322,7 +322,7 @@ def serialize_value(value: Any) -> Any:
 async def create_thread() -> ThreadCreateResponse:
     """创建新 thread.
 
-    直接生成 UUID，不依赖 SessionRepository。
+    直接生成 UUID。
     SqliteSaver 在第一次 stream_run 时自动初始化状态。
     """
     thread_id = str(uuid.uuid4())

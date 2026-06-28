@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from .core import get_settings, close_db_pool, setup_logging, set_correlation_ids
-from .modules import session_router, upload_router, dataset_router, system_router, langgraph_router
+from .modules import upload_router, dataset_router, system_router, langgraph_router
 from .modules.amap.route_cache import get_route
 from .dependencies import get_upload_repository
 
@@ -102,7 +102,6 @@ async def get_route_data(route_id: str):
 
 # Include all business module routers
 app.include_router(system_router)
-app.include_router(session_router)
 app.include_router(upload_router)
 app.include_router(dataset_router)
 app.include_router(langgraph_router)

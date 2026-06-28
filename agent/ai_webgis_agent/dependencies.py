@@ -4,16 +4,14 @@ from fastapi import Depends
 
 from .core import RuntimeSettings, get_settings, get_db_pool
 from .implementations import (
-    InMemoryRunRepository,
     InMemoryUploadRepository,
     JsonUploadRepository,
-    InMemorySessionRepository,
     PostGISUploadRepository,
     PostGISDatasetRepository,
     StaticDatasetRepository,
     JsonDatasetInventoryRepository,
 )
-from .repositories import RunRepository, UploadRepository, DatasetRepository, SessionRepository
+from .repositories import UploadRepository, DatasetRepository
 from .lib.paths import backend_root
 
 
@@ -54,15 +52,8 @@ def get_llm():
 
 
 @lru_cache
-def get_run_repository() -> RunRepository:
-    """Get the run repository singleton."""
-    return InMemoryRunRepository()
-
-
-@lru_cache
 def get_upload_repository() -> UploadRepository:
     """Get the upload repository singleton (JSON manifest-based)."""
-    # Determine repo root (same logic as datasets.py)
     repo_root = backend_root()
     return JsonUploadRepository(repo_root)
 
@@ -78,12 +69,6 @@ def get_dataset_inventory_repository() -> JsonDatasetInventoryRepository:
     """Get the public-safe dataset inventory repository."""
     repo_root = backend_root()
     return JsonDatasetInventoryRepository(repo_root)
-
-
-@lru_cache
-def get_session_repository() -> SessionRepository:
-    """Get the session repository singleton."""
-    return InMemorySessionRepository()
 
 
 # Async versions for PostGIS
@@ -115,10 +100,6 @@ def inject_settings() -> RuntimeSettings:
     return get_settings()
 
 
-def inject_run_repo() -> RunRepository:
-    return get_run_repository()
-
-
 def inject_upload_repo() -> UploadRepository:
     return get_upload_repository()
 
@@ -129,10 +110,6 @@ def inject_dataset_repo() -> DatasetRepository:
 
 def inject_dataset_inventory_repo() -> JsonDatasetInventoryRepository:
     return get_dataset_inventory_repository()
-
-
-def inject_session_repo() -> SessionRepository:
-    return get_session_repository()
 
 
 # Async dependency wrappers
@@ -146,11 +123,9 @@ async def inject_dataset_repo_async() -> DatasetRepository:
 
 # Type aliases for Depends usage
 SettingsDep = Depends(inject_settings)
-RunRepoDep = Depends(inject_run_repo)
 UploadRepoDep = Depends(inject_upload_repo)
 DatasetRepoDep = Depends(inject_dataset_repo)
 DatasetInventoryRepoDep = Depends(inject_dataset_inventory_repo)
-SessionRepoDep = Depends(inject_session_repo)
 CheckpointerDep = Depends(get_checkpointer)
 LLMDep = Depends(get_llm)
 

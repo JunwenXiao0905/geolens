@@ -12,15 +12,13 @@ from ai_webgis_agent.modules.target_recognition.catalog import get_trusted_image
 from ai_webgis_agent.schemas import ClarificationOption, ClarifyEvent, GeoJsonLayerStyle
 from ai_webgis_agent.sse import event_to_sse
 from ai_webgis_agent.selection import ToolSelection, get_selected_dataset, parse_buffer_distance, select_tool
-from ai_webgis_agent.store import RunStore
 from ai_webgis_agent.tools import create_fit_dataset_bounds_action, create_load_dataset_action
 from ai_webgis_agent.implementations import InMemoryUploadRepository
-from ai_webgis_agent.dependencies import get_dataset_repository, get_session_repository
+from ai_webgis_agent.dependencies import get_dataset_repository
 
 
 client = TestClient(app)
 dataset_repo = get_dataset_repository()  # Static dataset repo for tests
-session_repo = get_session_repository()  # Session repo for tests
 
 
 def test_health_reports_model_configuration():
@@ -352,37 +350,6 @@ def test_buffer_analysis_writes_valid_geojson_result_file(tmp_path, monkeypatch)
     assert '"FeatureCollection"' in payload
     assert result.bounds.west < result.bounds.east
     assert result.bounds.south < result.bounds.north
-
-
-def test_invalid_stale_and_duplicate_clarification_answers_are_rejected():
-    store = RunStore()
-    record = store.create("加载数据")
-    clarification_id = store.set_pending_clarification(
-        record.run_id,
-        "你想加载哪个受支持的数据集？",
-        [ClarificationOption(id="haidian-boundary", label="海淀区边界")],
-        {"haidian-boundary": ToolSelection(kind="load_dataset", dataset_id="haidian_boundary", reason="test")},
-    )
-
-    with pytest.raises(ValueError, match="澄清选项无效"):
-        store.consume_clarification(record.run_id, clarification_id, "unknown")
-
-    selection = store.consume_clarification(record.run_id, clarification_id, "haidian-boundary")
-    assert selection.dataset_id == "haidian_boundary"
-
-    with pytest.raises(ValueError, match="没有待回答的澄清问题"):
-        store.consume_clarification(record.run_id, clarification_id, "haidian-boundary")
-
-    stale_id = store.set_pending_clarification(
-        record.run_id,
-        "你想加载哪个受支持的数据集？",
-        [ClarificationOption(id="haidian-boundary", label="海淀区边界")],
-        {"haidian-boundary": ToolSelection(kind="load_dataset", dataset_id="haidian_boundary", reason="test")},
-    )
-    with pytest.raises(ValueError, match="澄清问题已过期"):
-        store.consume_clarification(record.run_id, "stale", "haidian-boundary")
-    assert record.pending_clarification is not None
-    assert record.pending_clarification.clarification_id == stale_id
 
 
 def test_create_thread_endpoint_returns_thread_id():
