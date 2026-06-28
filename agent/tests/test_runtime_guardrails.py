@@ -56,7 +56,7 @@ def test_executor_map_action_budget_prevents_fabricated_actions():
         },
     }
 
-    update = asyncio.run(executor_node(state, store=None))
+    update = asyncio.run(executor_node(state))
 
     assert update["done"] is True
     assert update["map_actions"] == []

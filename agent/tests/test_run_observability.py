@@ -126,7 +126,6 @@ def test_executor_map_action_timeline_is_correlated_without_polluting_action(mon
                     ],
                 },
             },
-            store=None,
         )
     )
 

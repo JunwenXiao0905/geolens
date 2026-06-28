@@ -17,7 +17,6 @@ import json
 from ai_webgis_agent.core import set_correlation_ids
 from ai_webgis_agent.core.observability import correlation_meta
 from ai_webgis_agent.graph.state import MainState
-from ai_webgis_agent.repositories import RunRepository
 from ai_webgis_agent.runtime_guardrails import (
     GuardrailFailure,
     ensure_guardrail_context,
@@ -124,7 +123,7 @@ def build_map_action(action_data: dict):
         return action_data
 
 
-async def executor_node(state: MainState, store: RunRepository) -> dict:
+async def executor_node(state: MainState) -> dict:
     """Executor node: 整理结果并返回状态更新.
 
     LangGraph Platform 自动流式传输返回的状态更新。
@@ -132,7 +131,6 @@ async def executor_node(state: MainState, store: RunRepository) -> dict:
 
     Args:
         state: Current state with executor_input
-        store: RunRepository (保留参数以兼容，不再用于 SSE)
 
     Returns:
         State update with messages and map_actions for LangGraph Platform to stream

@@ -49,7 +49,6 @@ from ai_webgis_agent.agents import (
 from ai_webgis_agent.agents.amap import run_amap_agent
 from ai_webgis_agent.core import get_settings, set_correlation_ids
 from ai_webgis_agent.core.observability import annotate_tool_events, correlation_meta
-from ai_webgis_agent.repositories import RunRepository
 from ai_webgis_agent.runtime_guardrails import (
     GuardrailFailure,
     ensure_guardrail_context,
@@ -172,10 +171,7 @@ def build_graph(checkpointer: AsyncSqliteSaver):
 
     # 6. Executor: Collect results + SSE push (async)
     async def executor_wrapper(state: MainState) -> dict:
-        """Executor wrapper that needs RunRepository."""
-        from ai_webgis_agent.dependencies import get_run_repository
-
-        store = get_run_repository()
+        """Executor wrapper."""
         task = state.get("manager_output", {})
         set_correlation_ids(
             thread_id=state.get("session_id"),
@@ -188,7 +184,7 @@ def build_graph(checkpointer: AsyncSqliteSaver):
         guardrails = ensure_guardrail_context(state.get("guardrails"))
         try:
             result = await run_with_timeout(
-                executor_node(state, store),
+                executor_node(state),
                 settings.ai_webgis_executor_timeout_seconds,
                 "Executor",
             )
