@@ -7,8 +7,8 @@ from ai_webgis_agent.schemas import (
     ShowAnalysisSummaryAction,
 )
 from ai_webgis_agent.repositories import DatasetMetadata, UploadedDatasetMetadata
-from ai_webgis_agent.analysis import BufferAnalysisResult
-from ai_webgis_agent.datasets import get_dataset, validate_dataset_file
+from ai_webgis_agent.modules.analysis.service import BufferAnalysisResult
+from ai_webgis_agent.implementations.dataset_access import get_dataset, validate_dataset_file
 
 
 def _with_coverage_metadata(metadata: dict, target_dataset: DatasetMetadata | UploadedDatasetMetadata) -> dict:

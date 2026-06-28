@@ -10,7 +10,7 @@ from shapely.ops import transform
 
 from ai_webgis_agent.repositories import DatasetMetadata, UploadedDatasetMetadata
 from ai_webgis_agent.schemas import MapBounds
-from ai_webgis_agent.datasets import validate_dataset_file
+from ai_webgis_agent.implementations.dataset_access import validate_dataset_file
 from ai_webgis_agent.implementations import JsonDatasetInventoryRepository
 from ai_webgis_agent.schemas import GeoJsonLayerStyle
 

@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any
 
 from ai_webgis_agent.implementations import JsonDatasetInventoryRepository
-from ai_webgis_agent.datasets import get_dataset
+from ai_webgis_agent.implementations.dataset_access import get_dataset
 from ai_webgis_agent.modules import poi_materialization
 from ai_webgis_agent.tools import data_tools
 

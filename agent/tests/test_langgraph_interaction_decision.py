@@ -1,6 +1,6 @@
 import pytest
 
-from ai_webgis_agent.datasets import get_dataset
+from ai_webgis_agent.implementations.dataset_access import get_dataset
 from ai_webgis_agent.modules.langgraph_api.router import (
     _build_dataset_selection_update,
     _build_interaction_decision_run_input,

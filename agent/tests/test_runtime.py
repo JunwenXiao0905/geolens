@@ -4,14 +4,14 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from ai_webgis_agent.core import RuntimeSettings
-from ai_webgis_agent.datasets import DatasetCatalogError, DatasetMetadata, DatasetValidationError, get_dataset
-from ai_webgis_agent.analysis import generate_buffer_analysis
+from ai_webgis_agent.implementations.dataset_access import DatasetCatalogError, DatasetMetadata, DatasetValidationError, get_dataset
+from ai_webgis_agent.modules.analysis.service import generate_buffer_analysis
 from ai_webgis_agent.main import app, uploads
 from ai_webgis_agent.modules.analysis.service import GENERATED_DATA_DIR
 from ai_webgis_agent.modules.target_recognition.catalog import get_trusted_imagery
 from ai_webgis_agent.schemas import ClarificationOption, ClarifyEvent, GeoJsonLayerStyle
-from ai_webgis_agent.sse import event_to_sse
-from ai_webgis_agent.selection import ToolSelection, get_selected_dataset, parse_buffer_distance, select_tool
+from ai_webgis_agent.lib.sse_format import event_to_sse
+from ai_webgis_agent.lib.selection import ToolSelection, get_selected_dataset, parse_buffer_distance, select_tool
 from ai_webgis_agent.tools import create_fit_dataset_bounds_action, create_load_dataset_action
 from ai_webgis_agent.implementations import InMemoryUploadRepository
 from ai_webgis_agent.dependencies import get_dataset_repository
@@ -259,7 +259,7 @@ def test_selected_dataset_validation_rejects_unknown_id():
 
 
 def test_missing_dataset_file_rejects_map_action(tmp_path, monkeypatch):
-    from ai_webgis_agent import datasets
+    from ai_webgis_agent.implementations import dataset_access as datasets
 
     missing_dataset = DatasetMetadata(
         id="missing_dataset",
@@ -283,7 +283,7 @@ def test_missing_dataset_file_rejects_map_action(tmp_path, monkeypatch):
 
 
 def test_empty_dataset_file_rejects_map_action(tmp_path, monkeypatch):
-    from ai_webgis_agent import datasets
+    from ai_webgis_agent.implementations import dataset_access as datasets
 
     empty_file = tmp_path / "empty.geojson"
     empty_file.write_text("")
@@ -309,7 +309,7 @@ def test_empty_dataset_file_rejects_map_action(tmp_path, monkeypatch):
 
 
 def test_fit_dataset_bounds_requires_catalog_bounds(tmp_path, monkeypatch):
-    from ai_webgis_agent import datasets
+    from ai_webgis_agent.implementations import dataset_access as datasets
 
     valid_file = tmp_path / "points.geojson"
     valid_file.write_text('{"type":"FeatureCollection","features":[]}')
@@ -335,7 +335,7 @@ def test_fit_dataset_bounds_requires_catalog_bounds(tmp_path, monkeypatch):
 
 
 def test_buffer_analysis_writes_valid_geojson_result_file(tmp_path, monkeypatch):
-    from ai_webgis_agent import analysis
+    from ai_webgis_agent.modules.analysis import service as analysis
 
     monkeypatch.setattr(analysis, "GENERATED_DATA_DIR", tmp_path)
     dataset = get_dataset("haidian_school_poi")

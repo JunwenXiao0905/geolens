@@ -114,7 +114,7 @@ def select_tool(
 ) -> ToolSelection:
     """Synchronous tool selection using static catalog (backward compatible)."""
     # Lazy import to avoid circular dependency
-    from ai_webgis_agent.datasets import DATASET_CATALOG
+    from ai_webgis_agent.implementations.dataset_access import DATASET_CATALOG
 
     normalized_message = normalize_text(message)
     is_buffer_request = _looks_like_buffer_request(normalized_message)
@@ -232,7 +232,7 @@ async def select_tool_async(
         logging.getLogger(__name__).warning(
             f"Database search failed, falling back to static catalog: {e}"
         )
-        from ai_webgis_agent.datasets import DATASET_CATALOG
+        from ai_webgis_agent.implementations.dataset_access import DATASET_CATALOG
         candidates = [dataset for dataset in DATASET_CATALOG.values() if _matches_dataset(normalized_message, dataset)]
     except Exception as e:
         # Unexpected error - log and continue with empty candidates
@@ -242,7 +242,7 @@ async def select_tool_async(
 
     # If database search didn't find candidates, fallback to static catalog matching
     if not candidates and is_buffer_request:
-        from ai_webgis_agent.datasets import DATASET_CATALOG
+        from ai_webgis_agent.implementations.dataset_access import DATASET_CATALOG
         candidates = [dataset for dataset in DATASET_CATALOG.values() if _matches_dataset(normalized_message, dataset)]
 
     if len(candidates) == 1:
@@ -331,7 +331,7 @@ def get_selected_dataset(
 ) -> "DatasetMetadata | UploadedDatasetMetadata":
     """Get dataset metadata from selection (synchronous, uses static catalog)."""
     # Lazy imports to avoid circular dependency
-    from ai_webgis_agent.datasets import get_dataset
+    from ai_webgis_agent.implementations.dataset_access import get_dataset
     from ai_webgis_agent.implementations import UploadValidationError
 
     if selection.kind not in ("load_dataset", "buffer_dataset") or not selection.dataset_id:

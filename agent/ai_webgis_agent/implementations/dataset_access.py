@@ -1,6 +1,9 @@
-# Backward compatibility - imports from implementations
-import os
-from pathlib import Path
+"""Module-level dataset access helpers: catalog + get_dataset + validate_dataset_file.
+
+Backs the static dataset catalog (StaticDatasetRepository) with an inventory
+fallback for generated/uploaded datasets. Relocated from the package-root
+datasets.py shim.
+"""
 
 from ai_webgis_agent.implementations import (
     DatasetInventoryError,
