@@ -17,7 +17,7 @@ from ai_webgis_agent.modules.target_recognition.catalog import (
     TRUSTED_IMAGERY_CATALOG,
     get_trusted_imagery,
 )
-from ai_webgis_agent.prompts.reviewer import review_coder_result
+from ai_webgis_agent.agents.reviewer.prompt import review_coder_result
 
 
 def _generated_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:

@@ -7,21 +7,8 @@ from .manager import (
     MANAGER_SYSTEM_PROMPT,
     build_manager_input_from_plan,
 )
-from .reviewer import (
-    REVIEWER_SYSTEM_PROMPT,
-    get_reviewer_amap_prompt,
-    get_reviewer_coder_prompt,
-    review_amap_result,
-    review_coder_result,
-)
-
 __all__ = [
     "PLANNER_SYSTEM_PROMPT",
     "MANAGER_SYSTEM_PROMPT",
     "build_manager_input_from_plan",
-    "REVIEWER_SYSTEM_PROMPT",
-    "get_reviewer_amap_prompt",
-    "get_reviewer_coder_prompt",
-    "review_amap_result",
-    "review_coder_result",
 ]
