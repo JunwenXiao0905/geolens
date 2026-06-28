@@ -20,6 +20,16 @@ from ai_webgis_agent.modules.target_recognition.catalog import (
 from ai_webgis_agent.agents.reviewer.prompt import review_coder_result
 
 
+@pytest.fixture(autouse=True)
+def _bypass_summary_translation(monkeypatch):
+    """Bypass the real DeepSeek translation (_translate_to_chinese) so these unit
+    tests assert the runner's raw summary hermetically. Translation is a real
+    runtime feature (moondream returns English; we translate to Chinese for the
+    user), but it's network-dependent and non-deterministic — out of scope for
+    runner-contract tests."""
+    monkeypatch.setattr(target_service, "_translate_to_chinese", lambda text: text)
+
+
 def _generated_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     generated_dir = tmp_path / "data" / "ai-webgis-agent" / "generated"
     generated_dir.mkdir(parents=True, exist_ok=True)
