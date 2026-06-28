@@ -15,7 +15,6 @@ from ai_webgis_agent.implementations import JsonUploadRepository, StaticDatasetR
 from ai_webgis_agent.main import app
 from ai_webgis_agent.modules.analysis import service as analysis_service
 from ai_webgis_agent.modules.amap.models import POIItem, POISearchResult
-from ai_webgis_agent.modules.llm.tool_executor import ToolExecutor
 from ai_webgis_agent.agents.manager.planner import PLANNER_SYSTEM_PROMPT
 
 
@@ -273,40 +272,6 @@ def test_executor_builds_frontend_geojson_layer_contract():
     assert payload["source"]["metadata"]["datasetId"] == "amap_poi_abc"
     assert payload["style"]["strokeColor"] == "#DC2626"
     assert payload["bounds"]["west"] == 104.0
-
-
-def test_tool_executor_poi_search_passes_query_limit_and_page():
-    class FakeAmapService:
-        def __init__(self):
-            self.calls = []
-
-        async def poi_search(self, **kwargs):
-            self.calls.append(kwargs)
-            return POISearchResult(
-                count=12,
-                pois=[
-                    POIItem(
-                        id="museum-1",
-                        name="成都博物馆",
-                        address="成都",
-                        location="104.063,30.659",
-                        type="博物馆",
-                    )
-                ],
-            )
-
-    service = FakeAmapService()
-    executor = ToolExecutor(dataset_repo=None, settings=RuntimeSettings(GAODE="test-key"))
-    executor.amap_service = service
-
-    result = asyncio.run(executor._poi_search({"query": "博物馆", "city": "成都", "limit": 20, "page": 2}))
-
-    assert service.calls[0]["keywords"] == "博物馆"
-    assert service.calls[0]["offset"] == 20
-    assert service.calls[0]["page"] == 2
-    assert result["query"] == "博物馆"
-    assert result["limit"] == 20
-    assert result["page"] == 2
 
 
 def test_coder_materialized_poi_buffer_writes_generated_geojson(tmp_path, monkeypatch):

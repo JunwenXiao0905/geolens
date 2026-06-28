@@ -1,8 +1,4 @@
-"""Library utilities for AI WebGIS Agent.
-
-Note: ai_routing is not imported here to avoid circular imports.
-Import directly from ai_webgis_agent.lib.ai_routing if needed.
-"""
+"""Library utilities for AI WebGIS Agent."""
 
 from .geometry_utils import (
     GeometryValidationError,
