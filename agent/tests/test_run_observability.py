@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 from fastapi.testclient import TestClient
 
-from ai_webgis_agent.agents import coder as coder_module
+from ai_webgis_agent.agents.coder import agent as coder_module
 from ai_webgis_agent.agents import executor as executor_module
 from ai_webgis_agent.agents.executor import executor_node
 from ai_webgis_agent.agents.manager import manager_node

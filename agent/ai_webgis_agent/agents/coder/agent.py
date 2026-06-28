@@ -22,7 +22,7 @@ from ai_webgis_agent.modules.target_recognition import is_target_recognition_tas
 from ai_webgis_agent.modules.target_recognition.service import TargetRecognitionError, run_target_recognition
 from ai_webgis_agent.model.llm import create_llm
 from ai_webgis_agent.modules.workflow.tools import create_load_dataset_action
-from ai_webgis_agent.prompts.coder import CODER_SYSTEM_PROMPT
+from .prompt import CODER_SYSTEM_PROMPT
 from ai_webgis_agent.repositories import DatasetMetadata
 from ai_webgis_agent.lib.guardrails import (
     GuardrailFailure,

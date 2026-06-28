@@ -7,11 +7,6 @@ from .manager import (
     MANAGER_SYSTEM_PROMPT,
     build_manager_input_from_plan,
 )
-from .coder import (
-    CODER_SYSTEM_PROMPT,
-    get_coder_buffer_analysis_prompt,
-    get_coder_custom_analysis_prompt,
-)
 from .reviewer import (
     REVIEWER_SYSTEM_PROMPT,
     get_reviewer_amap_prompt,
@@ -24,9 +19,6 @@ __all__ = [
     "PLANNER_SYSTEM_PROMPT",
     "MANAGER_SYSTEM_PROMPT",
     "build_manager_input_from_plan",
-    "CODER_SYSTEM_PROMPT",
-    "get_coder_buffer_analysis_prompt",
-    "get_coder_custom_analysis_prompt",
     "REVIEWER_SYSTEM_PROMPT",
     "get_reviewer_amap_prompt",
     "get_reviewer_coder_prompt",
