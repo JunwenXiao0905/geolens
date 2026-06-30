@@ -401,7 +401,7 @@ def _preflight_geoai_environment(
     if not python_exe.exists():
         return _failure(
             f"真实建筑识别依赖不可用：未找到 GeoAI Python 环境 {python_exe}。"
-            "请配置 AI_WEBGIS_GEOAI_PYTHON 或创建 agents/ai-webgis-agent/.venvs/geoai。",
+            "请配置 AI_WEBGIS_GEOAI_PYTHON 或创建 .venvs/geoai（位于 backend 根目录）。",
             events,
         )
     missing_packages = [

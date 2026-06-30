@@ -32,6 +32,7 @@ backend/output/
 # ===== generated / uploaded geospatial data =====
 backend/data/ai-webgis-agent/generated/
 backend/data/ai-webgis-agent/uploads/
+backend/data/ai-webgis-agent/metadata.json
 
 # ===== env (secrets) =====
 .env

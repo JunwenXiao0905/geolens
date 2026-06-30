@@ -1,6 +1,6 @@
 # AI WebGIS Agent Dockerfile
-# Build context is this agent/ directory:  docker build -f agent/Dockerfile agent/
-# (or `docker compose build` from the repo root, which sets context: ./agent)
+# Build context is this backend/ directory:  docker build -f backend/Dockerfile backend/
+# (or `docker compose build` from the repo root, which sets context: ./backend)
 
 FROM python:3.11-slim AS builder
 WORKDIR /app

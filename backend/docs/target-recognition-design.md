@@ -87,7 +87,7 @@ properties should carry enough metadata for the backend to resolve model input:
 ```json
 {
   "imagery_id": "whu_building_test",
-  "raster_path": "agents/ai-webgis-agent/data/imagery/whu_building_test.tif",
+  "raster_path": "data/imagery/whu_building_test.tif",
   "resolution_m": 0.075,
   "bands": ["red", "green", "blue"],
   "result_kind": "imagery_coverage",
@@ -102,7 +102,7 @@ properties should carry enough metadata for the backend to resolve model input:
 ```json
 {
   "imagery_id": "naip_water_test",
-  "raster_path": "agents/ai-webgis-agent/data/imagery/naip_water_test.tif",
+  "raster_path": "data/imagery/naip_water_test.tif",
   "resolution_m": 1.0,
   "bands": ["red", "green", "blue", "nir"],
   "result_kind": "imagery_coverage",
@@ -430,7 +430,7 @@ Recommended configuration:
 
 ```text
 TARGET_RECOGNITION_ENABLED=true
-GEOAI_MODEL_CACHE_DIR=agents/ai-webgis-agent/data/models
+GEOAI_MODEL_CACHE_DIR=data/models
 GEOAI_MAX_ROI_PIXELS=4194304
 GEOAI_MAX_WATER_ROI_SQKM=4
 GEOAI_BUILDING_MODEL_REPO=giswqs/whu-building-unetplusplus-efficientnet-b4

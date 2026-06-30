@@ -46,7 +46,7 @@ moondream cloud — no torch needed. SAM/geoai require a machine with enough RAM
 
 ```bash
 cd backend
-uv run --extra test pytest -q
+uv run pytest -q
 ```
 
 ## Docs

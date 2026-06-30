@@ -1,8 +1,8 @@
 """Centralized filesystem path resolution for the agent backend.
 
 Every repo/backend-root computation resolves through :func:`backend_root` so the
-on-disk layout can change (here: monorepo ``agents/ai-webgis-agent`` → standalone
-``agent/``) without editing each call site's ``parents[N]`` arithmetic.
+on-disk layout can change (monorepo ``agents/ai-webgis-agent`` → ``backend/``)
+without editing each call site's ``parents[N]`` arithmetic.
 
 Override with the ``AI_WEBGIS_BACKEND_ROOT`` env var. The Docker image layout
 (``/app/geolens``) is detected automatically, matching the previous

@@ -1,5 +1,5 @@
 [project]
-name = "ai-webgis-agent"
+name = "geolens"
 version = "0.1.0"
 description = "FastAPI and LangGraph runtime for the x-dimension AI WebGIS Agent demo."
 requires-python = ">=3.11"
@@ -19,11 +19,16 @@ dependencies = [
   "psycopg[binary,pool]>=3.2.0",
 ]
 
-[project.optional-dependencies]
-test = [
+[dependency-groups]
+dev = [
   "pytest>=8.3.0",
   "pytest-asyncio>=1.3.0",
 ]
+
+[tool.uv]
+# geolens is a deployable FastAPI app run in place (Docker COPYs geolens/ into
+# /app; pytest uses pythonpath = ["."]). Don't build/install it as a package.
+package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
