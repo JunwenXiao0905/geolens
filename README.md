@@ -1,5 +1,7 @@
 # GeoLens
 
+**A Multi-Agent System for Conversational Geospatial Analysis**
+
 **[English](./README.md)** | [中文](./README.zh-CN.md)
 
 Standalone **AI WebGIS Agent** — an intelligent map interface where you chat in natural
@@ -25,18 +27,75 @@ Screenshots of the current demo (images under [`docs/`](./docs/)).
 
 ## Architecture (two containers, one origin)
 
+Prod is a **single-origin, two-container** setup: nginx serves only the SPA; every API call and all map data are reverse-proxied to FastAPI, so the browser stays same-origin (no CORS).
+
 ```
-browser ──> nginx (web, :8080)
-              ├── static SPA        (web/dist)
-              ├── static geojson    (web/public/data/ai-webgis-agent)
-              └── /api/*  reverse-proxy ──> FastAPI (agent, :8000)
-                       /api/langgraph/<rest>  -> /threads/<rest>
-                       /api/runtime/<rest>    -> /<rest>
-                       /api/ai-webgis-health  -> /system/health
+browser ──> nginx (:8080)
+              ├── SPA static assets               web/dist
+              └── reverse-proxy ───────────────> FastAPI (:8000)
+                    /api/langgraph/*       ->  /threads/*        self-built LangGraph API
+                    /api/runtime/*         ->  /<rest>           runtime API
+                    /api/ai-webgis-health  ->  /system/health    health check
+                    /data/ai-webgis-agent/*                   static / generated / uploaded GeoJSON
 ```
 
-Same-origin in prod → no CORS. In dev, `web/vite.config.ts` `server.proxy` mirrors the
-same rewrites (default target `localhost:2024`; override with `VITE_AGENT_TARGET`).
+All map data (preset + recognition/POI generated + user-uploaded) is served by **FastAPI as the single source** under `/data/ai-webgis-agent/*`; `web/public` holds no data copy, avoiding duplication drift.
+
+In dev, `web/vite.config.ts` `server.proxy` mirrors the same rewrites (`/api/*` and `/data/*` both proxied to the backend; default `localhost:2024`, override with `VITE_AGENT_TARGET`).
+
+## Agent orchestration
+
+The backend is a LangGraph multi-agent graph — essentially the popular **Planner–Executor–Reflector** loop, plus an **InteractionAgent** as the user-facing boundary (intent understanding + clarification + final wording):
+
+```
+user message
+   ▼
+InteractionAgent ── understand intent / clarify (card or ask) / final wording
+   │  executable_task
+   ▼
+Manager ── plan + dispatch + converge results (planner & orchestrator)
+   │  routes by task_type
+   ├──────────────┬──────────────┐
+   ▼              ▼              ▼
+AmapAgent     CoderAgent     done → Executor
+Amap POI/route data load / target recognition
+   │              │
+   ▼              ▼
+Reviewer ── review output: REVISION (rework, max 2 retries) / CONTINUE
+   │
+   ▼  CONTINUE
+Manager converges → Executor (structured result → map action + SSE push)
+   ▼
+InteractionAgent (final user reply) → END
+```
+
+- **InteractionAgent** — user boundary. Classifies intent (executable task / data-inventory question / needs clarification / out-of-scope), emits candidate cards or follow-up questions to clarify, and owns the final user-facing wording after execution. Free-text intent is decided by a single LLM pass; control flow (cancel / confirm / revise / card click) is deterministic.
+- **Manager** — planning & dispatch. Breaks the understood need into subtasks, routes each to the right subagent by `task_type`, and converges Reviewer-approved results; hands off to Executor once all subtasks are done.
+- **Subagents** (AmapAgent / CoderAgent) — domain executors. AmapAgent calls Amap (POI search / geocode / route); CoderAgent handles data loading and target recognition dispatch (building extraction / water segmentation / view description).
+- **Reviewer** — the reflector. Reviews subagent output; returns REVISION to send the Manager back to rework (capped at 2 retries to avoid loops), or CONTINUE to accept.
+- **Executor** — turns Reviewer-approved structured results into frontend-executable map actions (load layer / POI / route / recognition output) and pushes them to the browser via SSE.
+
+> Single data contract: the map action is aligned between frontend Zod and backend Pydantic; the Executor only passes it through and materializes — the Cesium executor consumes the same schema.
+
+## Highlight: CoderAgent — a code-generating executor
+
+CoderAgent goes beyond calling pre-built tools: for GIS needs that aren't pre-coded, it **writes Python on the fly, executes it in a sandbox, and self-repairs on error**:
+
+1. **Generate** — the LLM emits code changes in aider editblock format (`<<<<<< file ------- old ======= new >>>>>>`).
+2. **Apply** — `apply_edit` writes the change into a trusted directory (`trusted_write_roots` sandbox).
+3. **Execute** — `execute_python_script` runs it in a subprocess (command allowlist + timeout).
+4. **Self-repair** — on error, loop back to step 1 and regenerate, until it passes Reviewer.
+
+This makes the capability boundary **extensible** — custom buffers, projection transforms, overlay stats, etc. don't each need a pre-built tool; the agent writes the code. High-frequency known tasks (e.g. buffer analysis, target recognition) have materialized fast-paths so they aren't regenerated every time.
+
+## The map as a shared interface — bidirectional state awareness
+
+The map is both the agent's **output canvas** and its **input context**:
+
+- **agent → map**: results flow through the Executor into map actions (load layer / POI / route / recognition output), pushed via SSE and rendered live by Cesium.
+- **map → agent**: the frontend sends the current viewport (bounds, selected region) with each message; say "extract buildings in this view" or "describe this area" and the agent crops the imagery to what you're looking at and runs recognition on it.
+
+You pick a view or draw a region on the map, and the agent acts on it; its output lands back on the same map. The map is a shared workspace between you and the agent, not just a screen for results.
 
 ## Quick start (local dev)
 
