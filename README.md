@@ -9,15 +9,14 @@ water from imagery, and more).
 
 ## Demo
 
-Screenshots of the current demo. Drop images under [`docs/images/`](./docs/images/) and
-they will render below.
+Screenshots of the current demo (images under [`docs/`](./docs/)).
 
-![GeoLens overview](docs/images/demo-overview.png)
+![GeoLens overview](docs/简介.png)
 > Overall interface — natural-language chat on the left, Cesium 3D globe on the right.
 
-| Data loading (selection card) | POI search (Amap) | Target recognition (water / buildings) |
-|:---:|:---:|:---:|
-| ![data card](docs/images/demo-data-card.png) | ![poi search](docs/images/demo-poi-search.png) | ![target recognition](docs/images/demo-target-recognition.png) |
+| POI search (Amap) | Building recognition | Water segmentation | View description (VLM) |
+|:---:|:---:|:---:|:---:|
+| ![POI search](docs/POI搜索.png) | ![building recognition](docs/建筑物识别.png) | ![water segmentation](docs/水体识别.png) | ![view description](docs/自然语言描述.png) |
 
 ## Stack
 

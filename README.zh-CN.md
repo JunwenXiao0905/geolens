@@ -8,14 +8,14 @@
 
 ## 演示效果
 
-当前 demo 的截图。把图片放到 [`docs/images/`](./docs/images/) 下，下方即自动渲染。
+当前 demo 的截图（图片在 [`docs/`](./docs/) 下）。
 
-![GeoLens 总览](docs/images/demo-overview.png)
+![GeoLens 总览](docs/简介.png)
 > 整体界面 —— 左侧自然语言对话，右侧 Cesium 3D 地球。
 
-| 加载数据（选择卡片） | POI 搜索（高德） | 目标识别（水体 / 建筑） |
-|:---:|:---:|:---:|
-| ![数据卡片](docs/images/demo-data-card.png) | ![POI 搜索](docs/images/demo-poi-search.png) | ![目标识别](docs/images/demo-target-recognition.png) |
+| POI 搜索（高德） | 建筑识别 | 水体分割 | 视角描述（VLM） |
+|:---:|:---:|:---:|:---:|
+| ![POI 搜索](docs/POI搜索.png) | ![建筑识别](docs/建筑物识别.png) | ![水体分割](docs/水体识别.png) | ![视角描述](docs/自然语言描述.png) |
 
 ## 技术栈
 
