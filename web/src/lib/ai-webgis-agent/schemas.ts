@@ -117,9 +117,9 @@ export const POIItemSchema = z.object({
   name: z.string().min(1),
   address: z.string().nullable().optional(),
   location: z.string(),
-  rating: z.number().optional(),
-  cost: z.number().optional(),
-  distance: z.number().optional(),
+  rating: z.number().nullable().optional(),
+  cost: z.number().nullable().optional(),
+  distance: z.number().nullable().optional(),
 });
 
 export const POISearchResultActionSchema = z.object({
