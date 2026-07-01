@@ -31,9 +31,7 @@ def _understand_response(*, clarity, detailed_spec=None, options=None, reply_tex
 
 
 def test_interaction_classifies_supported_turn_types():
-    assert interaction_module.classify_turn({"messages": [HumanMessage(content="可以加载哪些数据？")]})[
-        "intent"
-    ] == "answer_only"
+    # 数据清单类提问不再由 classify_turn 关键字判定(已统一交 LLM);此处只验控制流 intent。
     assert interaction_module.classify_turn({"messages": [HumanMessage(content="加载海淀区边界")]})[
         "intent"
     ] == "executable_task"
@@ -46,14 +44,6 @@ def test_interaction_classifies_supported_turn_types():
     assert interaction_module.classify_turn({"messages": [HumanMessage(content="取消")]})[
         "intent"
     ] == "cancellation"
-
-
-def test_data_load_request_is_not_capability_question():
-    # "帮我加载 X 数据" 是可执行任务，不应被 is_data_or_capability_question 归为 answer-only 能力问题。
-    assert (
-        interaction_module.is_data_or_capability_question("可以帮我加载海淀区边界数据吗？")
-        is False
-    )
 
 
 def test_pending_prompt_builder_supports_controlled_interaction_card_kinds():
@@ -196,11 +186,18 @@ def test_interaction_data_question_answers_directly_and_records_pending_prompt(m
         ),
     )
 
+    monkeypatch.setattr(
+        interaction_module,
+        "create_llm",
+        lambda _name: _FakeLLM(_understand_response(clarity="data_or_capability_question")),
+    )
+
     update = interaction_module.interaction_node(
         {"messages": [HumanMessage(content="可以加载哪些数据？")]}
     )
 
-    assert update["current_user_turn"]["intent"] == "answer_only"
+    # classify_turn 把自由文本标为 executable_task;LLM 判定为 data_or_capability_question → 出卡片。
+    assert update["current_user_turn"]["intent"] == "executable_task"
     assert update["interaction_route"] == "END"
     assert update["planner_response_complete"] is True
     assert update["plan"] is None
@@ -216,6 +213,11 @@ def test_interaction_data_question_includes_previous_runtime_results(monkeypatch
         interaction_module,
         "get_all_datasets",
         FakeDatasetTool([]),
+    )
+    monkeypatch.setattr(
+        interaction_module,
+        "create_llm",
+        lambda _name: _FakeLLM(_understand_response(clarity="data_or_capability_question")),
     )
 
     update = interaction_module.interaction_node(

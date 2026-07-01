@@ -49,6 +49,53 @@ def test_clear_intent_produces_detailed_spec_and_routes_to_manager(monkeypatch):
     assert update["clarity_rounds"] == 0
 
 
+def test_data_or_capability_question_via_llm_yields_dataset_card(monkeypatch):
+    # 关键字漏匹配的自然变体(如"现在又什么数据可以加载",不含"有什么"/"哪些"子串)
+    # → executable_task → LLM 兜底识别为 data_or_capability_question → 直接出数据卡片,
+    # 不进 Manager/CoderAgent(否则会被 Reviewer 反复拒掉)。
+    _mock_understand(monkeypatch, _resp(clarity="data_or_capability_question"))
+    update = interaction_module.interaction_node(_exec_state("现在又什么数据可以加载"))
+
+    assert update["interaction_route"] == "END"
+    assert update["pending_prompt"]["decision_kind"] == "dataset_selection"
+    assert update["pending_prompt"]["prompt_id"] == "dataset-selection"
+    assert update.get("detailed_spec") is None
+
+
+def test_understand_uses_actual_last_message_not_stale_state_field(monkeypatch):
+    # 回归:_understand_user_need 必须从 messages 取最新消息,不能用 state["current_user_message"]
+    # (它在 interaction_node 本轮 update 应用前是上一轮的陈旧值,会把上一条喂给 LLM)。
+    captured: list[str] = []
+
+    class _RecordingLLM:
+        def invoke(self, _messages):
+            captured.append(_messages[0].content)
+            return SimpleNamespace(content=_resp(clarity="clear", detailed_spec={"summary": "识别水体", "task_type": "target_segment_water"}))
+
+    monkeypatch.setattr(interaction_module, "create_llm", lambda _name: _RecordingLLM())
+    interaction_module.interaction_node({
+        "messages": [
+            HumanMessage(content="有啥可以加载的"),
+            HumanMessage(content="识别当前视角水体并标注出来"),
+        ],
+        "current_user_message": "有啥可以加载的",  # 陈旧(上一轮的)
+    })
+
+    assert captured, "LLM 未被调用"
+    assert "识别当前视角水体并标注出来" in captured[-1]
+
+
+def test_dataset_card_entry_id_differs_per_run(monkeypatch):
+    # 重复问相同数据问题(同 message+options)但不同 run → entry_id 必须不同,
+    # 否则前端 mergeTimeline 按 id 去重会复用旧卡片位置,新回复不渲染卡片。
+    _mock_understand(monkeypatch, _resp(clarity="data_or_capability_question"))
+    update_a = interaction_module.interaction_node({**_exec_state("有啥可以加载的"), "run_id": "run-A"})
+    update_b = interaction_module.interaction_node({**_exec_state("有啥可以加载的"), "run_id": "run-B"})
+    card_a = next(e for e in update_a["timeline"] if e["kind"] == "interaction_card")
+    card_b = next(e for e in update_b["timeline"] if e["kind"] == "interaction_card")
+    assert card_a["id"] != card_b["id"]
+
+
 def test_needs_options_choose_mode_yields_candidate_card(monkeypatch):
     _mock_understand(monkeypatch, _resp(
         clarity="needs_options",

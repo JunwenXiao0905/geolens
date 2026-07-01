@@ -240,7 +240,6 @@ def new_turn_reset_update(state: MainState, current_message: str) -> dict:
         "executable_task": None,
         "detailed_spec": None,
         "clarity_rounds": 0,
-        "pending_open_input": None,
         "needs_final_response": False,
         "working_plan": None,
         "task_queue": [],
@@ -297,32 +296,6 @@ def completed_context_text(state: MainState, result_context: dict) -> str:
     if not context:
         return "无"
     return compact_json(context)
-
-
-def is_data_or_capability_question(text: str) -> bool:
-    compact = text.strip().lower()
-    if not compact:
-        return False
-
-    data_terms = ("数据", "图层", "dataset", "layer")
-    capability_terms = ("能力", "功能", "操作", "能做什么", "支持什么", "会做什么")
-    inventory_markers = ("哪些", "有什么", "有哪些", "列表", "列出")
-    capability_markers = (
-        "能做什么",
-        "支持什么",
-        "会做什么",
-        "哪些能力",
-        "什么能力",
-        "哪些功能",
-        "什么功能",
-    )
-
-    if any(marker in compact for marker in capability_markers):
-        return True
-    return (
-        any(marker in compact for marker in inventory_markers)
-        and any(term in compact for term in data_terms + capability_terms)
-    )
 
 
 def _stable_digest(value: dict) -> str:
@@ -583,7 +556,9 @@ def build_data_or_capability_update(
             question="要把哪个数据集加载到地图？",
             options=options,
         )
-        card_key = _stable_digest({"message": current_message, "options": options})
+        # entry_id 含 run_id:同一 run 内稳定(卡片 pending→resolved 可原地更新);
+        # 跨 run(重复问“有啥可以加载的”)则不同 → 前端 mergeTimeline 追加新卡片而非复用旧位置。
+        card_key = _stable_digest({"run": state.get("run_id") or "", "message": current_message, "options": options})
         timeline_entries.append(timeline_interaction_card(**pending_prompt, entry_id=f"card-dataset-selection-{card_key}"))
 
     update = {
@@ -730,8 +705,8 @@ def classify_turn(state: MainState) -> InteractionClassification:
         return {"intent": "confirmation_answer", "text": last, "reason": "confirmation_keyword"}
     if any(term in compact for term in _REVISION_TERMS):
         return {"intent": "revision", "text": last, "reason": "revision_keyword"}
-    if is_data_or_capability_question(last):
-        return {"intent": "answer_only", "text": last, "reason": "data_or_capability_question"}
+    # 数据/能力清单类提问不再走关键字短路 —— 统一落 executable_task 交 LLM 判定
+    # (INTERACTION_UNDERSTAND_PROMPT 的决策树+反例负责区分“问清单”vs“具体动作”)。
     return {"intent": "executable_task", "text": current_user_message(messages) or last, "reason": "default"}
 
 
@@ -743,10 +718,13 @@ def _understand_user_need(state: MainState, classification: InteractionClassific
     LLM 依答案空间决定:发散用文字追问,可枚举用候选卡片。
     """
     messages = state.get("messages", [])
+    # 优先从 messages 取最新 planning 消息 —— state["current_user_message"] 是
+    # interaction_node 在本轮 update 里才算出的,update 应用前仍是上一轮的陈旧值,
+    # 会把上一条消息喂给 LLM(如把“识别水体”误当上一条“有啥可以加载的”)。
     current_message = (
-        str(state.get("current_user_message") or "").strip()
-        or current_user_message(messages)
+        current_user_message(messages)
         or classification.get("text", "")
+        or str(state.get("current_user_message") or "").strip()
     )
     followups = current_followups(messages, current_message)
     decision_text = _resolved_decision_text(state)
@@ -800,8 +778,7 @@ def _understand_user_need(state: MainState, classification: InteractionClassific
             },
             "interaction_route": "Manager",
             "clarity_rounds": 0,
-            "pending_open_input": None,
-            "current_user_turn": classification,
+                "current_user_turn": classification,
             "plan_confirmed": True,
             "planner_response_complete": True,
         }
@@ -814,8 +791,7 @@ def _understand_user_need(state: MainState, classification: InteractionClassific
             "interaction_route": "END",
             "detailed_spec": None,
             "clarity_rounds": 0 if clear_rounds else rounds,
-            "pending_open_input": None,
-            "current_user_turn": classification,
+                "current_user_turn": classification,
         }
 
     def _ask_reply(question: str) -> dict:
@@ -825,12 +801,17 @@ def _understand_user_need(state: MainState, classification: InteractionClassific
             "timeline": [timeline_assistant_text(question, entry_id=f"intent-clarify-ask-r{rounds}")],
             "interaction_route": "END",
             "clarity_rounds": rounds,
-            "pending_open_input": None,
-            "current_user_turn": classification,
+                "current_user_turn": classification,
         }
 
     if clarity == "out_of_scope":
         return _end_reply(parsed.get("reply_text") or "这超出了我目前的能力范围，换个跟地图/地理相关的问题试试？")
+
+    if clarity == "data_or_capability_question":
+        # LLM 判定为数据/能力清单类提问 → 直接出数据卡片(不进 Manager/CoderAgent)。
+        # “识别/标注具体对象”等动作请求由 prompt 的决策树+反例保证被判为 clear,无需此处硬兜底。
+        logger.info("[interaction] data/capability question -> dataset card | msg=%s", current_message)
+        return build_data_or_capability_update(state, current_message)
 
     if clarity == "clear":
         if not spec.get("task_type"):
@@ -871,7 +852,6 @@ def _understand_user_need(state: MainState, classification: InteractionClassific
         "pending_prompt": prompt,
         "clarity_rounds": rounds,
         "interaction_route": "END",
-        "pending_open_input": None,
         "current_user_turn": classification,
         "display_messages": [],
         "timeline": [card_entry],
@@ -899,7 +879,6 @@ def _spec_from_decision(state: MainState) -> dict | None:
         "executable_task": {"text": summary, "followups": [], "intent": "executable_task", "reason": "clarified"},
         "interaction_route": "Manager",
         "clarity_rounds": 0,
-        "pending_open_input": None,
         "plan_confirmed": True,
         "planner_response_complete": True,
     }
@@ -947,10 +926,6 @@ def interaction_node(state: MainState) -> dict:
         "current_user_turn": classification,
         "interaction_route": "Manager",
     }
-
-    if classification["intent"] == "answer_only" and is_data_or_capability_question(text):
-        logger.info("[interaction] direct data/capability response")
-        return build_data_or_capability_update(state, text, reset_update=base_update)
 
     if classification["intent"] == "cancellation":
         if active_execution:

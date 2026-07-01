@@ -130,6 +130,20 @@ def _llm_plan(intent: str, subtasks: list[dict]) -> str:
 
 def test_dataset_listing_builds_inline_selection_card(monkeypatch):
     monkeypatch.setattr(interaction_module, "get_all_datasets", FakeDatasetTool())
+    import json as _json
+
+    monkeypatch.setattr(
+        interaction_module,
+        "create_llm",
+        lambda _name: FakeLLM(
+            "```json\n"
+            + _json.dumps(
+                {"clarity": "data_or_capability_question", "detailed_spec": {}, "options": [], "reply_text": ""},
+                ensure_ascii=False,
+            )
+            + "\n```"
+        ),
+    )
 
     update = interaction_module.interaction_node(
         {"messages": [HumanMessage(content="列出可用数据")]}

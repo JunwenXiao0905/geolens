@@ -70,10 +70,9 @@ class MainState(TypedDict):
     cancellation_signal: dict | None
     revision_signal: dict | None
     executable_task: dict | None
-    # InteractionAgent 需求理解产物:详细需求 spec(Manager 消费)+ 收敛计数 + 开放入口态
+    # InteractionAgent 需求理解产物:详细需求 spec(Manager 消费)+ 收敛计数
     detailed_spec: dict | None
     clarity_rounds: int
-    pending_open_input: dict | None
     final_user_response: str | None
     interaction_route: str | None
     result_context: dict | None
