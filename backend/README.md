@@ -35,7 +35,7 @@ Building recognition (WHU via geoai), water segmentation (SAM ViT-B), and local
 moondream run in isolated venvs via a subprocess boundary:
 
 ```bash
-bash scripts/setup-model-venvs.sh          # builds .venvs/{geoai,sam,moondream}
+bash scripts/setup-runtimes.sh             # builds .venvs/{gpu,vlm} from locked runtimes/
 ```
 
 The default deploy is cloud-light (`AI_WEBGIS_MOONDREAM_LOCAL=0`): DeepSeek + 高德 +

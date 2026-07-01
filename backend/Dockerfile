@@ -36,10 +36,10 @@ RUN mkdir -p /app/data/ai-webgis-agent/uploads /app/data/ai-webgis-agent/generat
 # Moondream 云端 VLM (NAIP 视角 QA). 独立 venv 与主服务隔离,避免 kestrel/torch 污染服务进程.
 # --no-deps moondream 避开 kestrel→torch(云端只走 stdlib+PIL,见 cloud_vl.py).
 # 含 rasterio/numpy 供 NAIP preview 渲染(render_naip_roi_preview.py)复用此 venv.
-RUN python -m venv /app/.venvs/moondream \
- && /app/.venvs/moondream/bin/pip install --no-cache-dir --upgrade pip \
- && /app/.venvs/moondream/bin/pip install --no-cache-dir rasterio numpy pillow \
- && /app/.venvs/moondream/bin/pip install --no-cache-dir --no-deps moondream
+RUN python -m venv /app/.venvs/vlm \
+ && /app/.venvs/vlm/bin/pip install --no-cache-dir --upgrade pip \
+ && /app/.venvs/vlm/bin/pip install --no-cache-dir rasterio numpy pillow \
+ && /app/.venvs/vlm/bin/pip install --no-cache-dir --no-deps moondream
 
 # 创建非 root 用户
 RUN addgroup --system --gid 1001 agent && \

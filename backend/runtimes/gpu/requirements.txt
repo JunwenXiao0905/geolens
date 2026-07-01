@@ -1,0 +1,14 @@
+# GPU runtime — geoai building extraction + SAM water segmentation.
+# One shared cu124 torch venv (verified conflict-free on Python 3.12).
+# Python 3.12 (cu124 wheels; see setup-runtimes.sh / CI).
+# Ampere (sm86, e.g. RTX 3060) is sufficient for these two models.
+# moondream3 is NOT here — it needs sm89+ and stays cloud-only (see runtimes/vlm).
+--extra-index-url https://download.pytorch.org/whl/cu124
+
+geoai-py==0.40.1
+segment-anything
+torch
+torchvision
+rasterio
+shapely
+numpy

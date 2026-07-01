@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 import json
+import logging
 import math
 from pathlib import Path
 import os
@@ -17,6 +18,8 @@ from geolens.capabilities.target_recognition.outputs import (
 )
 from geolens.model.llm import create_llm
 from geolens.utils.message_filter import ToolStatus, build_tool_event
+
+logger = logging.getLogger("geolens.target_recognition")
 
 
 def _translate_to_chinese(text: str) -> str:
@@ -401,7 +404,7 @@ def _preflight_geoai_environment(
     if not python_exe.exists():
         return _failure(
             f"真实建筑识别依赖不可用：未找到 GeoAI Python 环境 {python_exe}。"
-            "请配置 AI_WEBGIS_GEOAI_PYTHON 或创建 .venvs/geoai（位于 backend 根目录）。",
+            "请配置 AI_WEBGIS_GEOAI_PYTHON 或创建 .venvs/gpu（位于 backend 根目录）。",
             events,
         )
     missing_packages = [
@@ -539,7 +542,7 @@ def _geoai_runner(request: TargetRecognitionRequest) -> TargetRecognitionRunnerR
         return budget_result
 
     backend_root = _backend_root()
-    default_python = _venv_python("geoai")
+    default_python = _venv_python("gpu")
     python_exe = Path(os.getenv("AI_WEBGIS_GEOAI_PYTHON", str(default_python)))
     script_path = backend_root / "scripts" / "run_whu_building_geoai.py"
     preflight_result = _preflight_geoai_environment(
@@ -612,7 +615,7 @@ def _default_sam_water_model_runner(
     sam_python = os.getenv("AI_WEBGIS_SAM_PYTHON")
     sam_weights = os.getenv("AI_WEBGIS_SAM_WEIGHTS")
     sam_model_type = os.getenv("AI_WEBGIS_SAM_MODEL_TYPE", "vit_b")
-    python_exe = Path(sam_python) if sam_python else _venv_python("sam")
+    python_exe = Path(sam_python) if sam_python else _venv_python("gpu")
     script_path = backend_root / "scripts" / "run_naip_water_sam.py"
     if not request.raster_path.exists():
         return _failure(
@@ -818,7 +821,7 @@ def _default_naip_preview_renderer(
         or os.getenv("AI_WEBGIS_SAM_PYTHON")
         or os.getenv("AI_WEBGIS_GEOAI_PYTHON")
     )
-    python_exe = Path(preview_python) if preview_python else _venv_python("geoai")
+    python_exe = Path(preview_python) if preview_python else _venv_python("gpu")
     script_path = backend_root / "scripts" / "render_naip_roi_preview.py"
     if not request.raster_path.exists():
         return _failure(
@@ -954,7 +957,7 @@ def _default_moondream_model_runner(
     moondream_python = os.getenv("AI_WEBGIS_MOONDREAM_PYTHON")
     moondream_model = os.getenv("AI_WEBGIS_MOONDREAM_MODEL")
     moondream_api_key = os.getenv("AI_WEBGIS_MOONDREAM_API_KEY") or os.getenv("MOONDREAM_API_KEY")
-    python_exe = Path(moondream_python) if moondream_python else _venv_python("moondream")
+    python_exe = Path(moondream_python) if moondream_python else _venv_python("vlm")
     script_path = backend_root / "scripts" / "run_moondream_naip_qa.py"
     if not preview_path.exists():
         return _failure("Moondream 预览图不可用，无法执行当前视角描述。", events)
@@ -1211,6 +1214,14 @@ def _safe_layer_metadata(request: TargetRecognitionRequest, layer_slug: str, out
 
 def run_target_recognition(agent_input: dict[str, Any], run_id: str | None) -> dict[str, Any]:
     request = _request_from_agent_input(agent_input, run_id)
+    logger.info(
+        "target_recognition request: run=%s task=%s imagery=%s viewport=%s coverage=%s",
+        run_id,
+        request.task_type,
+        request.imagery_id,
+        request.viewport,
+        request.coverage_bounds,
+    )
     runner = TARGET_RECOGNITION_RUNNERS[request.task_type]
     result = runner(request)
     base_output: dict[str, Any] = {

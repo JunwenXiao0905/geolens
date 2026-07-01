@@ -1,0 +1,8 @@
+# VLM runtime — Moondream, CLOUD-ONLY profile (AI_WEBGIS_MOONDREAM_LOCAL=0).
+# Cloud path (moondream/cloud_vl.py) needs only stdlib + PIL; no torch/kestrel.
+# `moondream` is compiled no-deps to avoid dragging kestrel->torch (3GB+) that
+# cloud mode never uses (mirrors the Dockerfile `--no-deps moondream` build).
+# To flip to LOCAL moondream later: add `kestrel`/`torch` here and recompile
+# (and note moondream3 local needs sm89+, i.e. RTX 40-series+).
+moondream
+Pillow
