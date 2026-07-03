@@ -8,6 +8,8 @@
 在 Cesium 3D 地球上执行地图操作（加载 GeoJSON 图层、经高德/Amap 搜索 POI、
 规划路线、从影像中识别建筑 / 分割水体等）。
 
+> 📐 架构决策与踩坑细节详见 [设计文档](./docs/design.md)。
+
 ## 演示效果
 
 ![GeoLens 总览](docs/简介.png)

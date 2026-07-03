@@ -9,6 +9,8 @@ language and the agent executes structured map actions on a Cesium 3D globe (loa
 GeoJSON layers, search POIs via 高德/Amap, plan routes, recognize buildings / segment
 water from imagery, and more).
 
+> 📐 Architecture decisions & design notes: see [docs/design.md](./docs/design.md).
+
 ## Demo
 
 Screenshots of the current demo (images under [`docs/`](./docs/)).
