@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class RuntimeSettings(BaseSettings):
     deepseek_api_key: str | None = None
     deepseek_base_url: str = "https://api.deepseek.com/v1"
-    deepseek_model: str = "deepseek-chat"
+    deepseek_model: str = "deepseek-v4-flash"  # DeepSeek V4; deepseek-chat retires 2026-07-24
     ai_webgis_frontend_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
     ai_webgis_upload_max_bytes: int = 2_000_000
     ai_webgis_upload_max_features: int = 5_000
