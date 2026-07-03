@@ -29,6 +29,12 @@ services:
       - AI_WEBGIS_MOONDREAM_MODEL=${AI_WEBGIS_MOONDREAM_MODEL:-moondream3-preview}
       - AI_WEBGIS_MOONDREAM_API_KEY=${AI_WEBGIS_MOONDREAM_API_KEY:-}
       - AI_WEBGIS_MOONDREAM_PYTHON=/app/.venvs/moondream/bin/python
+      # Langfuse observability (optional; see docker-compose.langfuse.yml).
+      # Layered compose → set LANGFUSE_HOST=http://langfuse-web:3000 in .env.
+      - LANGFUSE_ENABLED=${LANGFUSE_ENABLED:-false}
+      - LANGFUSE_HOST=${LANGFUSE_HOST:-http://localhost:3000}
+      - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
+      - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
     volumes:
       # generated/ + uploads/ + metadata.json persist across rebuilds.
       # Named volume seeds from the image's baked static *.geojson on first run;

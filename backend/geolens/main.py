@@ -1,6 +1,12 @@
+from pathlib import Path
+
 from dotenv import load_dotenv
 
-load_dotenv()  # populate os.environ from .env so service.py os.getenv(AI_WEBGIS_*) works
+# Load repo-root .env (shared/compose vars, e.g. LANGFUSE_*) then backend/.env
+# (app-local vars). override=False → the first-loaded value per key wins.
+_repo_root = Path(__file__).resolve().parents[2]
+load_dotenv(_repo_root / ".env")
+load_dotenv(_repo_root / "backend" / ".env")
 
 import logging
 import time
@@ -20,6 +26,15 @@ setup_logging()
 logger = logging.getLogger("geolens.http")
 
 settings = get_settings()
+
+if settings.langfuse_enabled:
+    try:
+        from langfuse import get_client
+
+        get_client()  # reads LANGFUSE_HOST / PUBLIC_KEY / SECRET_KEY from env
+        logger.info("Langfuse observability enabled → %s", settings.langfuse_host)
+    except Exception as exc:  # observability must never break the app
+        logger.warning("Langfuse init failed (observability disabled): %s", exc)
 
 # Backward compatibility: expose uploads for tests
 uploads = get_upload_repository()

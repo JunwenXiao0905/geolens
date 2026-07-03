@@ -11,7 +11,7 @@ from typing import Any, AsyncGenerator
 from langgraph.errors import GraphRecursionError
 from langgraph.types import Command
 
-from geolens.core import set_correlation_ids
+from geolens.core import get_settings, set_correlation_ids
 from geolens.core.observability import (
     build_run_summary,
     correlation_meta,
@@ -332,6 +332,15 @@ async def stream_generator(
     # runaway returns is the Manager's MAX_REVISIONS cap; this just stops a truly
     # pathological graph from spinning forever and surfaces it as event: error.
     config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 50}
+    if get_settings().langfuse_enabled:
+        try:
+            from langfuse.langchain import CallbackHandler
+
+            # One handler per request (langfuse #3491: reuse cross-traces parents).
+            # Auto-spans every LLM call / tool / graph node; verify in Langfuse UI.
+            config["callbacks"] = [CallbackHandler()]
+        except Exception as exc:
+            logger.warning("Langfuse callback attach failed: %s", exc)
 
     decision = _structured_decision_from_request(request.input)
     if decision is not None:
