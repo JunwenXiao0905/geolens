@@ -24,6 +24,10 @@ services:
       - GAODE=${GAODE}
       - AI_WEBGIS_FRONTEND_ORIGINS=${AI_WEBGIS_FRONTEND_ORIGINS:-}
       - AI_WEBGIS_CODER_TIMEOUT_SECONDS=${AI_WEBGIS_CODER_TIMEOUT_SECONDS:-60}
+      # CoderAgent hardened execution. True → use geolens-coder:cpu container when
+      # docker is reachable (auto-falls back to subprocess if not). See backend/docker/coder.
+      - AI_WEBGIS_CODER_USE_DOCKER=${AI_WEBGIS_CODER_USE_DOCKER:-true}
+      - AI_WEBGIS_CODER_IMAGE=${AI_WEBGIS_CODER_IMAGE:-geolens-coder:cpu}
       # Cloud-light path by default (no torch). Flip to 1 + set python for local heavy models.
       - AI_WEBGIS_MOONDREAM_LOCAL=0
       - AI_WEBGIS_MOONDREAM_MODEL=${AI_WEBGIS_MOONDREAM_MODEL:-moondream3-preview}
@@ -57,6 +61,15 @@ services:
       - "8080:80"
     depends_on:
       - agent
+
+  # Build-only: produces the geolens-coder:cpu image for CoderAgent hardened
+  # execution. NOT started by `up`; build with `docker compose --profile build build`.
+  coder-image:
+    build:
+      context: ./backend/docker/coder
+      dockerfile: Dockerfile
+    image: geolens-coder:cpu
+    profiles: ["build"]
 
 volumes:
   ai-webgis-data:

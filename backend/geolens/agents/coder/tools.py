@@ -1,18 +1,18 @@
 """Code execution tools for CoderAgent."""
 
-import subprocess
-import sys
 from pathlib import Path
 
 from langchain_core.tools import tool
 
 from geolens.lib.guardrails import (
-    ensure_command_allowed,
+    GuardrailFailure,
     ensure_path_allowed,
     resolve_guarded_path,
     trusted_read_roots,
     trusted_write_roots,
 )
+
+from .runner import run_generated_script
 
 
 @tool
@@ -58,7 +58,7 @@ def read_file(path: str, working_dir: str | None = None) -> str:
 
 @tool
 def execute_python(script_path: str, working_dir: str | None = None, timeout: int = 60) -> dict:
-    """执行 Python 脚本.
+    """执行 Python 脚本（加固容器优先，subprocess 兜底）.
 
     Args:
         script_path: 脚本路径（相对于工作目录）
@@ -68,45 +68,14 @@ def execute_python(script_path: str, working_dir: str | None = None, timeout: in
     Returns:
         执行结果，包含 stdout, stderr, success
     """
-    full_path = resolve_guarded_path(working_dir, script_path)
-    cwd = Path(working_dir).resolve() if working_dir else full_path.parent
-    ensure_path_allowed(full_path, trusted_read_roots(working_dir=working_dir), operation="read")
-    ensure_command_allowed([sys.executable, str(full_path)])
-
-    if not full_path.exists():
-        return {
-            "success": False,
-            "error": f"Script not found: {script_path}",
-            "stdout": "",
-            "stderr": "",
-        }
-
+    cwd = Path(working_dir).resolve() if working_dir else None
     try:
-        result = subprocess.run(
-            [sys.executable, str(full_path)],
-            cwd=str(cwd),
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-        )
-
-        return {
-            "success": result.returncode == 0,
-            "stdout": result.stdout,
-            "stderr": result.stderr,
-            "return_code": result.returncode,
-        }
-    except subprocess.TimeoutExpired:
+        return run_generated_script(cwd, script_path, timeout)
+    except GuardrailFailure:
+        # @tool contract: timeout returns a dict rather than raising.
         return {
             "success": False,
             "error": f"Execution timeout after {timeout} seconds",
-            "stdout": "",
-            "stderr": "",
-        }
-    except Exception as e:
-        return {
-            "success": False,
-            "error": str(e),
             "stdout": "",
             "stderr": "",
         }

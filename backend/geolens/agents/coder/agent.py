@@ -23,11 +23,11 @@ from geolens.capabilities.target_recognition.service import TargetRecognitionErr
 from geolens.model.llm import create_llm
 from geolens.capabilities.map_actions import create_load_dataset_action
 from .prompt import CODER_SYSTEM_PROMPT
+from .runner import run_generated_script
 from geolens.repositories import DatasetMetadata
 from geolens.lib.guardrails import (
     GuardrailFailure,
     GuardrailFailureKind,
-    ensure_command_allowed,
     ensure_guardrail_context,
     ensure_not_cancelled,
     ensure_path_allowed,
@@ -138,47 +138,14 @@ def apply_edit(working_dir: Path, filename: str, old_code: str, new_code: str) -
 
 
 def execute_python_script(working_dir: Path, script_path: str, timeout: int = 60) -> dict:
-    """Execute Python script in subprocess.
+    """Execute a generated Python script.
 
-    Args:
-        working_dir: Working directory
-        script_path: Script filename
-        timeout: Timeout in seconds
-
-    Returns:
-        Dict with success, stdout, stderr
+    Hardened-container first (geolens-coder:cpu: network=none, read-only root,
+    non-root, resource limits, env whitelist); host subprocess fallback when
+    docker or the image is unavailable. Contract (return shape, timeout →
+    GuardrailFailure) is owned by ``runner.run_generated_script``.
     """
-    full_path = resolve_guarded_path(working_dir, script_path)
-    ensure_path_allowed(full_path, trusted_read_roots(working_dir=working_dir), operation="read")
-    ensure_command_allowed([sys.executable, str(full_path)])
-
-    if not full_path.exists():
-        return {"success": False, "error": f"Script not found: {script_path}"}
-
-    try:
-        result = subprocess.run(
-            [sys.executable, str(full_path)],
-            cwd=str(working_dir),
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-        )
-
-        return {
-            "success": result.returncode == 0,
-            "stdout": result.stdout,
-            "stderr": result.stderr,
-            "return_code": result.returncode,
-        }
-    except subprocess.TimeoutExpired as exc:
-        raise GuardrailFailure(
-            kind=GuardrailFailureKind.TIMEOUT,
-            code="coder_command_timeout",
-            message=f"CoderAgent 命令执行超时，已停止当前步骤",
-            detail={"operation": "coder_command", "timeout_seconds": timeout},
-        ) from exc
-    except Exception as e:
-        return {"success": False, "error": str(e)}
+    return run_generated_script(working_dir, script_path, timeout)
 
 
 def _buffer_distance_from_input(agent_input: dict) -> float:

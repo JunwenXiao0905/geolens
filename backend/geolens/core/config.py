@@ -24,6 +24,8 @@ class RuntimeSettings(BaseSettings):
     ai_webgis_llm_timeout_seconds: float = 45
     ai_webgis_tool_timeout_seconds: float = 30
     ai_webgis_coder_timeout_seconds: float = 60
+    ai_webgis_coder_use_docker: bool = True
+    ai_webgis_coder_image: str = "geolens-coder:cpu"
     ai_webgis_executor_timeout_seconds: float = 30
 
     # PostgreSQL / PostGIS

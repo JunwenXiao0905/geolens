@@ -4,6 +4,8 @@
 > 本文是 CoderAgent 代码执行隔离的**升级方案与落地计划**；当前实现见 design.md「难点 2」，行业调研结论见个人知识库 `Agent隔离.md`。
 > 威胁模型：**单用户、自有服务器、LLM 自生成的非敌对 GIS 代码**（非多租户公网）。
 
+> **进展（2026-07-04）：P1 已落地（Dev-first）** — 新增 `backend/docker/coder/Dockerfile`（python:3.11-slim + libexpat1 + 完整 CPU GIS 栈 + 非 root uid 1001）与 `agents/coder/runner.py`（加固 `docker run`：network=none / read-only 根 / cap-drop ALL / 非 root / 资源限额 / **env 白名单**），docker 或镜像不可用时自动降级到 env-白名单 subprocess（顺带修掉旧路径的密钥泄露）。已验证：镜像 GIS 栈齐；runner 容器执行 + cwd 契约（`output/` 相对路径）保持；沙箱三道守住（env 隔离 `DEEPSEEK_API_KEY=None`、写 `/etc` 被 read-only 根挡、连网被 `--network none` 挡）。**仍待**：P1.5（prod Linux + gVisor）、prod agent-in-container（docker socket + 命名卷共享 coder-workspaces）。
+
 ## 背景与定位
 
 当前 CoderAgent 用 `subprocess + trusted_write_roots 路径白名单 + 命令白名单 + 超时`——纯应用层，处于隔离谱系最弱端。核心洞：子进程派生后失去可见性（间接调用可绕过白名单）、**网络完全敞开**、配置文件可写（投毒可持久化）、凭据可读。
