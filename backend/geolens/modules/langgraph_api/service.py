@@ -339,6 +339,13 @@ async def stream_generator(
             # One handler per request (langfuse #3491: reuse cross-traces parents).
             # Auto-spans every LLM call / tool / graph node; verify in Langfuse UI.
             config["callbacks"] = [CallbackHandler()]
+            # Group traces by conversation in the Langfuse UI. (langfuse_trace_name
+            # via metadata is broken — #13023 bug 2 — so we set only session/user id,
+            # which do propagate.)
+            config["metadata"] = {
+                "langfuse_session_id": thread_id,
+                "langfuse_user_id": thread_id,
+            }
         except Exception as exc:
             logger.warning("Langfuse callback attach failed: %s", exc)
 
