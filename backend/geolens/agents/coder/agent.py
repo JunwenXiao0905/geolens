@@ -8,6 +8,7 @@
 
 import asyncio
 import json
+import logging
 import re
 import subprocess
 import sys
@@ -43,6 +44,8 @@ from geolens.schemas import GeoJsonLayerStyle
 
 
 from geolens.lib import paths
+
+logger = logging.getLogger("geolens.coder")
 
 DEFAULT_GENERATED_WORKSPACE = paths.generated_data_dir() / "coder-workspaces"
 
@@ -413,11 +416,19 @@ async def coder_node(state: MainState) -> dict:
     # Build initial prompt. Use replace() not format(): the prompt contains
     # editblock examples with literal {filename}/{old_code}/{new_code} braces that
     # str.format() would treat as fields (KeyError: 'filename').
-    system_prompt = CODER_SYSTEM_PROMPT.replace("{working_dir}", str(working_dir))
+    system_prompt = CODER_SYSTEM_PROMPT.replace("{working_dir}", "/work")
+
+    # Build a container-friendly copy of agent_input for the LLM: map host file
+    # paths to container paths (/data/...) so the generated code works in Docker.
+    agent_input_for_llm = dict(agent_input)
+    if agent_input_for_llm.get("input_geojson"):
+        agent_input_for_llm["input_geojson"] = paths.to_container_data_path(
+            agent_input_for_llm["input_geojson"]
+        )
 
     messages = [
         {"role": "system", "content": system_prompt},
-        {"role": "user", "content": f"任务: {task_description}\n参数: {json.dumps(agent_input, ensure_ascii=False)}"},
+        {"role": "user", "content": f"任务: {task_description}\n参数: {json.dumps(agent_input_for_llm, ensure_ascii=False)}"},
     ]
 
     max_iterations = 10
@@ -464,6 +475,8 @@ async def coder_node(state: MainState) -> dict:
                     "main.py",
                     timeout=int(settings.ai_webgis_coder_timeout_seconds),
                 )
+                logger.info("[coder] execute result: success=%s return_code=%s stderr_len=%d",
+                            result.get("success"), result.get("return_code"), len(result.get("stderr") or ""))
             except GuardrailFailure as failure:
                 return guardrail_failure_update(guardrails, failure)
 

@@ -335,29 +335,49 @@ def _augment_agent_input(agent_name: str | None, agent_input: dict | None, all_r
     if agent_name != "CoderAgent":
         return augmented
 
-    amap_result = all_results.get("AmapAgent")
+    # AmapAgent → CoderAgent data wiring (existing)
+    amap_keys = sorted([k for k in all_results if k.startswith("AmapAgent#") or k == "AmapAgent"])
+    amap_result = all_results[amap_keys[-1]] if amap_keys else None
     materialized = amap_result.get("materialized") if isinstance(amap_result, dict) else None
-    if not materialized:
-        return augmented
-
-    dataset_id = str(augmented.get("dataset_id") or "").strip()
-    placeholders = {"", "poi_search_result", "amap_poi_result", "amap_poi", "poi", "pois", "search_result"}
-    known_dataset = dataset_id in {"haidian_boundary", "haidian_school_poi"} or dataset_id.startswith("uploaded_")
-    analysis_task = augmented.get("task_type") in {"buffer_analysis", "spatial_query", "data_export"}
-    uses_poi_result = not augmented.get("input_geojson") and (
-        dataset_id in placeholders or (analysis_task and not known_dataset)
-    )
-    if uses_poi_result:
-        original_dataset_id = augmented.get("dataset_id")
-        augmented.update({
-            "source_dataset_id": original_dataset_id,
-            "dataset_id": materialized["dataset_id"],
-            "input_geojson": materialized["file_path"],
-            "input_source_url": materialized["source_url"],
-            "input_layer_id": materialized["layer_id"],
-            "input_layer_name": materialized["layer_name"],
-            "input_feature_count": materialized["feature_count"],
-        })
+    if materialized:
+        dataset_id = str(augmented.get("dataset_id") or "").strip()
+        placeholders = {"", "poi_search_result", "amap_poi_result", "amap_poi", "poi", "pois", "search_result"}
+        known_dataset = dataset_id in {"haidian_boundary", "haidian_school_poi"} or dataset_id.startswith("uploaded_")
+        analysis_task = augmented.get("task_type") in {"buffer_analysis", "spatial_query", "data_export"}
+        uses_poi_result = not augmented.get("input_geojson") and (
+            dataset_id in placeholders or (analysis_task and not known_dataset)
+        )
+        if uses_poi_result:
+            original_dataset_id = augmented.get("dataset_id")
+            augmented.update({
+                "source_dataset_id": original_dataset_id,
+                "dataset_id": materialized["dataset_id"],
+                "input_geojson": materialized["file_path"],
+                "input_source_url": materialized["source_url"],
+                "input_layer_id": materialized["layer_id"],
+                "input_layer_name": materialized["layer_name"],
+                "input_feature_count": materialized["feature_count"],
+            })
+    else:
+        # CoderAgent → CoderAgent data wiring (new): pass previous CoderAgent's
+        # output_layers as input_geojson so the next subtask can read it.
+        coder_keys = sorted([k for k in all_results if k.startswith("CoderAgent#")])
+        if coder_keys and not augmented.get("input_geojson"):
+            prev = all_results[coder_keys[-1]]
+            prev_layers = prev.get("output_layers") or []
+            logger.info("[Manager] CoderAgent→CoderAgent wiring: coder_keys=%s, prev_layers=%d", coder_keys, len(prev_layers))
+            if prev_layers and isinstance(prev_layers[0], dict):
+                url = prev_layers[0].get("url") or prev_layers[0].get("source_url")
+                if url:
+                    try:
+                        from geolens.dependencies import get_dataset_inventory_repository
+                        inventory = get_dataset_inventory_repository()
+                        augmented["input_geojson"] = str(inventory.file_path_for_source_url(url))
+                        augmented["input_source_url"] = url
+                        augmented["input_layer_name"] = prev_layers[0].get("layer_name", "")
+                        logger.info("[Manager] CoderAgent→CoderAgent: set input_geojson=%s", augmented["input_geojson"])
+                    except Exception as exc:
+                        logger.warning("[Manager] CoderAgent→CoderAgent wiring failed: %s", exc)
     return augmented
 
 
@@ -402,7 +422,8 @@ def _target_failure_update(
 def _coder_uses_materialized_poi(all_results: dict, materialized: dict | None) -> bool:
     if not materialized:
         return False
-    coder_result = all_results.get("CoderAgent")
+    coder_keys = [k for k in all_results if k.startswith("CoderAgent#") or k == "CoderAgent"]
+    coder_result = all_results[coder_keys[-1]] if coder_keys else None
     if not isinstance(coder_result, dict):
         return False
     return coder_result.get("input_dataset_id") == materialized.get("dataset_id")
@@ -481,7 +502,8 @@ def build_executor_input(all_results: dict, plan: dict) -> dict:
     }
     message_parts = []
 
-    for agent_name, result in all_results.items():
+    for _key, result in all_results.items():
+        agent_name = _key.rsplit("#", 1)[0] if "#" in _key else _key
         result_meta = result.get("meta") if isinstance(result.get("meta"), dict) else {}
         if agent_name == "AmapAgent":
             if result.get("type") == "poi_search":
@@ -864,7 +886,7 @@ def manager_node(state: MainState) -> dict:
     collected_tool_events = []
     if last_agent and agent_output:
         agent_output = _materialize_agent_output(last_agent, agent_output)
-        all_results[last_agent] = agent_output
+        all_results[f"{last_agent}#{len(completed_tasks)}"] = agent_output
         result_meta = agent_output.get("meta") if isinstance(agent_output.get("meta"), dict) else {}
         # Extract tool_events from agent_output
         if "tool_events" in agent_output:

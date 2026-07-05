@@ -51,6 +51,21 @@ def uploads_data_dir() -> Path:
     return data_root() / "uploads"
 
 
+def to_container_data_path(host_path: str | Path) -> str:
+    """Map a host path under data_root() to its container path (/data/...).
+
+    The runner mounts ``data_root()`` read-only at ``/data`` inside the Docker
+    container. Generated code needs container paths (``/data/generated/xxx.geojson``)
+    not host paths (``D:\\...\\data\\ai-webgis-agent\\generated\\xxx.geojson``).
+    """
+    try:
+        resolved = Path(host_path).resolve()
+        rel = resolved.relative_to(data_root().resolve())
+    except (ValueError, OSError):
+        return str(host_path)  # not under data_root — return as-is
+    return "/data/" + rel.as_posix().lstrip("/")
+
+
 def venv_python_exe(venv_dir: Path) -> Path:
     """Resolve a virtualenv's Python executable across platforms.
 

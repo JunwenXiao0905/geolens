@@ -77,9 +77,9 @@ gdf.to_file("output/result.geojson", driver="GeoJSON")
 
 ## 工作目录
 
-工作目录: {working_dir}
-
-所有文件读写都在此目录下进行。"""
+工作目录: {working_dir}（Docker 容器内，cwd=/work）。
+输入数据：agent_input 中的 input_geojson 是容器内绝对路径（/data/...），直接 read_file。
+输出：写相对路径 output/xxx.geojson。"""
 
 
 def get_coder_buffer_analysis_prompt(dataset_id: str, distance_meters: int, working_dir: str) -> str:
