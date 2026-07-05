@@ -452,6 +452,11 @@ async def stream_generator(
             # __welcome__ trigger, which isn't a real user turn).
             if message_text != "__welcome__":
                 run_input["timeline"] = [timeline_user(message_text, request.message_id)]
+            # Pass through the frontend's currently-loaded layers so the
+            # InteractionAgent can resolve deictic refs ("这些咖啡店").
+            loaded = input_data.get("loaded_datasets") or input_data.get("loaded_layers")
+            if isinstance(loaded, list):
+                run_input["loaded_layers"] = loaded
         else:
             run_input = input_data
             run_id = generate_run_id()

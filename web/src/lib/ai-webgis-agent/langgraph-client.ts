@@ -150,8 +150,20 @@ export class LangGraphClient {
       await this.createThread();
     }
 
+    // Send currently-loaded layers with the first message so the InteractionAgent
+    // can resolve deictic refs ("这些咖啡店") without a request_state round-trip.
+    const loadedLayers = useMapStore.getState().getState().layers;
     const response = await this.postStream('Failed to stream run', {
-      input: { message: input.message },
+      input: {
+        message: input.message,
+        loaded_datasets: loadedLayers.map((l) => ({
+          id: l.id,
+          name: l.name,
+          type: l.resultKind,
+          datasetId: l.datasetId,
+          visible: l.visible,
+        })),
+      },
       message_id: input.messageId,
     });
 

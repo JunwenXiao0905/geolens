@@ -97,6 +97,8 @@ def _run_in_subprocess(working_dir: Path, full_path: Path, timeout: int) -> dict
             cwd=str(working_dir),
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=timeout,
             env=_sandbox_env(),
         )
@@ -131,13 +133,15 @@ def _run_in_container(working_dir: Path, script_rel: str, timeout: int, image: s
         "-v", f"{paths.data_root().as_posix()}:/data:ro",
         "--env", "PYTHONUNBUFFERED=1",
         "--env", "MPLBACKEND=Agg",
+        "--env", "PYTHONIOENCODING=utf-8",
         image,
         "python", f"/work/{script_rel}",
     ]
     logger.info("[coder] executing in container %s (image=%s)", container, image)
     try:
         result = subprocess.run(
-            cmd, capture_output=True, text=True, timeout=timeout + 10
+            cmd, capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=timeout + 10,
         )
     except subprocess.TimeoutExpired as exc:
         _docker_kill(container)

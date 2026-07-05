@@ -710,6 +710,30 @@ def classify_turn(state: MainState) -> InteractionClassification:
     return {"intent": "executable_task", "text": current_user_message(messages) or last, "reason": "default"}
 
 
+def _loaded_layers_from_timeline(timeline: list) -> list[dict]:
+    """Best-effort fallback: derive loaded layers from timeline map_action entries
+    (used when the frontend didn't send loaded_layers)."""
+    layers: list[dict] = []
+    seen: set[str] = set()
+    for entry in timeline or []:
+        if not isinstance(entry, dict) or entry.get("kind") != "map_action":
+            continue
+        action = entry.get("detail") if isinstance(entry.get("detail"), dict) else entry
+        lid = action.get("layerId") or action.get("layer_id") or action.get("id")
+        if not lid or lid in seen:
+            continue
+        seen.add(lid)
+        source = action.get("source") if isinstance(action.get("source"), dict) else {}
+        layers.append({
+            "id": lid,
+            "name": action.get("layerName") or action.get("layer_name") or lid,
+            "type": action.get("type"),
+            "datasetId": (source.get("metadata") or {}).get("datasetId"),
+            "visible": True,
+        })
+    return layers
+
+
 def _understand_user_need(state: MainState, classification: InteractionClassification) -> dict | None:
     """LLM 需求理解:判清晰度,产出 detailed_spec 或澄清(文字追问/候选卡片)。
 
@@ -742,12 +766,28 @@ def _understand_user_need(state: MainState, classification: InteractionClassific
     recent.reverse()
     history_text = "\n".join(recent[-6:]) or "无"
 
+    # Currently-loaded layers (from frontend; fallback to timeline-derived).
+    loaded = state.get("loaded_layers")
+    if not loaded:
+        loaded = _loaded_layers_from_timeline(state.get("timeline") or [])
+    loaded_text = (
+        "无"
+        if not loaded
+        else "\n".join(
+            f"- {l.get('name') or l.get('id')}（id: {l.get('id')}, "
+            f"type: {l.get('type') or l.get('resultKind')}, "
+            f"datasetId: {l.get('datasetId')}, visible: {l.get('visible', True)}）"
+            for l in loaded
+        )
+    )
+
     context = (
         f"## 最近对话（含本轮与历史，按顺序）\n{history_text}\n\n"
         f"## 本轮用户消息\n{current_message}\n\n"
         f"## 交互补充（之前的澄清/补充）\n" + ("\n".join(followups) if followups else "无") + "\n\n"
         f"## 已完成上下文（结果/地图图层）\n"
-        + (json.dumps(result_context, ensure_ascii=False) if result_context else "无")
+        + (json.dumps(result_context, ensure_ascii=False) if result_context else "无") + "\n\n"
+        f"## 当前地图已加载图层（用户视角；用户说“这些/这个/刚才那个”默认指这些）\n{loaded_text}"
     )
 
     try:

@@ -8,6 +8,7 @@
 
 import asyncio
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -104,6 +105,25 @@ def parse_editblocks(content: str) -> list[tuple[str, str, str]]:
     return edits
 
 
+def _extract_raw_code(content: str) -> str | None:
+    """Fallback: extract Python code when the LLM didn't use aider editblocks.
+
+    DeepSeek V4 Flash often writes valid Python in a markdown code block
+    (or raw) instead of the ``<<<<<< main.py ------- ======= >>>>>>`` format.
+    This recovers the code so it can be written to main.py directly.
+    """
+    # Try markdown ```python ... ``` or ``` ... ``` block
+    match = re.search(r"```(?:python)?\s*\n(.*?)```", content, re.DOTALL)
+    if match:
+        return match.group(1).strip()
+    # No code block — check if the content itself is mostly Python
+    if "import " in content and any(
+        k in content for k in ("def ", "gpd.", "gdf", ".read_file", ".buffer", "GeoDataFrame", "shapely")
+    ):
+        return content.strip()
+    return None
+
+
 def apply_edit(working_dir: Path, filename: str, old_code: str, new_code: str) -> bool:
     """Apply editblock edit to a file.
 
@@ -163,6 +183,13 @@ def _buffer_distance_from_input(agent_input: dict) -> float:
 
 async def _run_materialized_buffer_analysis(agent_input: dict, run_id: str | None, working_dir: Path) -> dict | None:
     if agent_input.get("task_type") != "buffer_analysis" or not agent_input.get("input_geojson"):
+        return None
+    # Compound analyses (buffer + intersect / count / within / multi-step) must
+    # go through CoderAgent code generation, not this single-buffer fast-path.
+    if any(agent_input.get(k) for k in (
+        "operations", "secondary_dataset_id", "count", "within",
+        "intersect", "clip_dataset_id", "min_overlap",
+    )):
         return None
 
     input_geojson = resolve_guarded_path(working_dir, agent_input["input_geojson"])
@@ -300,6 +327,24 @@ async def coder_node(state: MainState) -> dict:
 
     task_description = manager_output.get("task_description", "")
     agent_input = manager_output.get("agent_input", {})
+    # Resolve dataset_id → file path so fast-paths and codegen can read the data.
+    # Without this, tasks referencing a loaded dataset by id can't find the GeoJSON.
+    dataset_id = agent_input.get("dataset_id")
+    if dataset_id and not agent_input.get("input_geojson"):
+        try:
+            from geolens.dependencies import get_dataset_inventory_repository
+            entry = get_dataset_inventory_repository().get(str(dataset_id))
+            if entry is not None:
+                file_path = (
+                    getattr(entry, "file_path", None)
+                    or (entry.get("file_path") if isinstance(entry, dict) else None)
+                    or getattr(entry, "source_url", None)
+                    or (entry.get("source_url") if isinstance(entry, dict) else None)
+                )
+                if file_path:
+                    agent_input["input_geojson"] = str(file_path)
+        except Exception:
+            pass  # resolution failed → codegen runs without input_geojson (no regression)
     working_dir = state.get("working_dir")
     run_id = state.get("run_id")
     settings = get_settings()
@@ -395,8 +440,13 @@ async def coder_node(state: MainState) -> dict:
         edits = parse_editblocks(response_content)
 
         if not edits:
-            # No more edits, done
-            break
+            # Fallback: LLM may have written raw Python without aider editblock markers.
+            raw_code = _extract_raw_code(response_content)
+            if raw_code:
+                (working_dir / "main.py").write_text(raw_code, encoding="utf-8")
+            else:
+                # No more edits, done
+                break
 
         # Apply edits
         for filename, old_code, new_code in edits:

@@ -71,11 +71,11 @@ def execute_python(script_path: str, working_dir: str | None = None, timeout: in
     cwd = Path(working_dir).resolve() if working_dir else None
     try:
         return run_generated_script(cwd, script_path, timeout)
-    except GuardrailFailure:
-        # @tool contract: timeout returns a dict rather than raising.
+    except GuardrailFailure as failure:
+        # @tool contract: surface the failure as a dict rather than raising.
         return {
             "success": False,
-            "error": f"Execution timeout after {timeout} seconds",
+            "error": failure.message,
             "stdout": "",
             "stderr": "",
         }

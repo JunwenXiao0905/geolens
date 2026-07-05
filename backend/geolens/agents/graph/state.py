@@ -125,6 +125,10 @@ class MainState(TypedDict):
     # Map actions for frontend (streamed via LangGraph Platform)
     map_actions: list[dict] | None  # Actions to be executed on the map
 
+    # Currently-loaded layers (sent by frontend with each message, so the
+    # InteractionAgent can resolve deictic refs like "这些咖啡店").
+    loaded_layers: list[dict] | None
+
     # === Frontend Display Fields ===
     # These fields are specifically for frontend display, not internal messages
 

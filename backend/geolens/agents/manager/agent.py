@@ -763,7 +763,7 @@ def manager_node(state: MainState) -> dict:
 
     completed_tasks = [] if generated_new_plan else state.get("completed_tasks", [])
     completed_task_records = [] if generated_new_plan else list(state.get("manager_completed_tasks") or [])
-    all_results = {} if generated_new_plan else dict(state.get("all_results", {}))
+    all_results = {} if generated_new_plan else dict(state.get("all_results") or state.get("manager_all_results") or {})
     review_result = None if generated_new_plan else state.get("review_result")
     revision_count = 0 if generated_new_plan else state.get("revision_count", 0)
     reviewer_feedback = [] if generated_new_plan else list(state.get("reviewer_feedback") or [])
@@ -1015,6 +1015,7 @@ def manager_node(state: MainState) -> dict:
     except GuardrailFailure as failure:
         return guardrail_failure_update(guardrails, failure)
 
+    logger.info("[Manager] build_executor_input: all_results keys=%s", list(all_results.keys()))
     executor_input = build_executor_input(all_results, plan)
     executor_task_id = task_id_for_index(run_id, total_subtasks)
     executor_tool_call_id = tool_call_id_for_task(executor_task_id, "executor")
@@ -1040,6 +1041,7 @@ def manager_node(state: MainState) -> dict:
             tool_call_id=executor_tool_call_id,
         ),
         "executor_input": executor_input,
+        "all_results": all_results,
         "tool_events": collected_tool_events,  # Pass final events to frontend
         "timeline": [timeline_tool_from_event(e) for e in collected_tool_events],
         "guardrails": guardrails,

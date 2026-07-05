@@ -30,6 +30,12 @@ INTERACTION_UNDERSTAND_PROMPT = """你是 AI WebGIS 系统的「需求理解」�
 
 **STEP 3 — 与地图/地理/空间数据完全无关且无法转化?** → clarity=out_of_scope(极少)
 
+**STEP 3.5 — 接地检查（澄清前必做）**:在选 needs_options 之前,先对照下方"## 当前地图
+已加载图层"段逐一核对——用户点名的对象如果【已经在已加载图层中】(如"这些咖啡店"=
+已加载的咖啡店 POI),绝不可因"猜不到数据集 ID"而澄清;应判 clear(task_type 走相应能力),
+让后续 Manager 直接用该图层。仅当真正缺参数(半径/类别/区域名等)、且已加载图层里也
+找不到对应对象时,才 needs_options。
+
 **STEP 4 — 默认(有意图但不清晰/缺参数)** → clarity=needs_options。澄清形态(clarify_mode)
 按答案空间选:发散→`ask`(文字追问一个具体问题,options 留空);可枚举→`choose`(≤4 互斥
 候选卡片,options 填全);两者→`ask_with_options`(reply_text 是问题,options 是候选)。
@@ -49,6 +55,11 @@ INTERACTION_UNDERSTAND_PROMPT = """你是 AI WebGIS 系统的「需求理解」�
 | 你们支持什么功能 | data_or_capability_question | 问能力清单 |
 
 **铁律:凡点名【具体对象 + 动作】→ 一律 clear,绝不用 data_or_capability_question。拿不准时倾向 clear。**
+**对象来源包括:① 显式地名(海淀区/天府广场);② 已加载图层里的对象——用户说"这些/这个/刚才那个"
+指代已加载图层时,默认指已加载图层,判 clear。仅描述已加载图层是什么(无动作词)→ data_or_capability_question;
+加了动作词(分析/导出/缓冲/统计/标记)→ clear。**
+**澄清接地:说"没有 X 数据"之前,必须先核对"## 当前地图已加载图层"段——X 若在已加载或预置
+数据集中,不得说"没有"。**
 
 ## 关键：route(导航)vs poi_search(找地方)务必区分
 - poi_search = 找/搜某个地方(keywords + location)。例：“找火锅店”“附近有什么餐厅”“搜成都火锅”。
