@@ -644,6 +644,10 @@ def build_executor_input(all_results: dict, plan: dict) -> dict:
                     })
 
             for file in result.get("output_files", []):
+                # Skip .geojson if output_layers already handled it (they have
+                # proper /data/ URLs; output_files would produce broken /output/ URLs).
+                if file.endswith(".geojson") and result.get("output_layers"):
+                    continue
                 output_url = _coder_output_url(file)
                 if output_url in handled_urls:
                     continue

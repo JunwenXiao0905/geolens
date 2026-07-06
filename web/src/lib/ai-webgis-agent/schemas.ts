@@ -85,7 +85,7 @@ export const LoadGeoJsonLayerActionSchema = z.object({
   layerName: z.string().min(1),
   source: LoadLayerSourceSchema,
   style: GeoJsonLayerStyleSchema,
-  bounds: MapBoundsSchema.optional(),
+  bounds: MapBoundsSchema.nullish(),
 });
 
 export const FitBoundsActionSchema = z.object({

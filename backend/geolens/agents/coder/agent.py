@@ -495,10 +495,37 @@ async def coder_node(state: MainState) -> dict:
 
         messages.append({"role": "assistant", "content": response_content})
 
+    # Build output_layers with proper URLs (same format as the fast-path,
+    # so build_executor_input creates load_geojson_layer actions that work).
+    output_layers = []
+    for rel_path in output_files:
+        if not rel_path.endswith(".geojson"):
+            continue
+        full_path = (working_dir / rel_path).resolve()
+        try:
+            rel_to_data = full_path.relative_to(paths.data_root().resolve())
+            url = f"/data/ai-webgis-agent/{rel_to_data.as_posix()}"
+        except (ValueError, OSError):
+            continue
+        layer_name = rel_path.rsplit("/", 1)[-1].removesuffix(".geojson")
+        output_layers.append({
+            "url": url,
+            "layer_id": layer_name,
+            "layer_name": layer_name,
+            "source_metadata": {"resultKind": "generated_analysis", "generated": True},
+            "style": {
+                "strokeColor": "#DC2626",
+                "fillColor": "#F97316",
+                "strokeWidth": 2,
+                "fillOpacity": 0.32,
+            },
+        })
+
     # Return result
     return {
         "agent_output": {
             "output_files": output_files,
+            "output_layers": output_layers,
             "success": len(output_files) > 0,
             "error": None if output_files else "No output files generated",
             "meta": meta,
